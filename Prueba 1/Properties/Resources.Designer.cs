@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Prueba_1.Properties
+namespace Ejercicio_01.Properties
 {
 
 
