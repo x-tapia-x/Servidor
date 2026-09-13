@@ -5,11 +5,11 @@ using System.Runtime.InteropServices;
 // La información general de un ensamblado se controla mediante el siguiente 
 // conjunto de atributos. Cambie estos valores de atributo para modificar la información
 // asociada con un ensamblado.
-[assembly: AssemblyTitle("P1_Ejer02")]
+[assembly: AssemblyTitle("P1_Ejer01")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("P1_Ejer02")]
+[assembly: AssemblyProduct("P1_Ejer01")]
 [assembly: AssemblyCopyright("Copyright ©  2026")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // El siguiente GUID sirve como id. de typelib si este proyecto se expone a COM.
-[assembly: Guid("b75f1ba9-eb02-4e42-aeea-e1343821ab52")]
+[assembly: Guid("b6a02a5b-4cc0-4cb3-aba1-3f65733f8bca")]
 
 // La información de versión de un ensamblado consta de los cuatro valores siguientes:
 //

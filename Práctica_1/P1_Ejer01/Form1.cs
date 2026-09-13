@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Ejercicio_01
+namespace P1_Ejer01
 {
     public partial class Form1 : Form
     {
@@ -17,7 +17,7 @@ namespace Ejercicio_01
             InitializeComponent();
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private void label2_Click(object sender, EventArgs e)
         {
 
         }
@@ -27,12 +27,12 @@ namespace Ejercicio_01
 
         }
 
-        private void label2_Click(object sender, EventArgs e)
+        private void label3_Click(object sender, EventArgs e)
         {
 
         }
 
-        private void btnCalcular_Click(object sender, EventArgs e)
+        private void bttCalcular_Click(object sender, EventArgs e)
         {
             // 1. Convertir los textos de las cajas a números
             int horas = int.Parse(txtHorasTrabajadas.Text);
@@ -42,7 +42,8 @@ namespace Ejercicio_01
             double salarioTotal = horas * salarioPorHora;
 
             // txtResultado.Text = salarioTotal.ToString("C2"); // S/ 50.00
-            txtResultado.Text = salarioTotal.ToString(); // S/ 50.00
+            txtSalarioTotal.Text = salarioTotal.ToString(); // S/ 50.00
+
         }
     }
 }

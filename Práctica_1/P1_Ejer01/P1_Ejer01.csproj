@@ -4,10 +4,10 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{7F8EF2C3-7180-4BB9-9F47-61F14BFB6C6D}</ProjectGuid>
+    <ProjectGuid>{B6A02A5B-4CC0-4CB3-ABA1-3F65733F8BCA}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>Prueba_1</RootNamespace>
-    <AssemblyName>Prueba 1</AssemblyName>
+    <RootNamespace>P1_Ejer01</RootNamespace>
+    <AssemblyName>P1_Ejer01</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>

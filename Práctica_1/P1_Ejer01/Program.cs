@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Ejercicio_01
+namespace P1_Ejer01
 {
     internal static class Program
     {
