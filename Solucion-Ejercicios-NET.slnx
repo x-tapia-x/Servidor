@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/Práctica1/">
     <Project Path="Práctica_1/P1_Ejer01/P1_Ejer01.csproj" Id="b6a02a5b-4cc0-4cb3-aba1-3f65733f8bca" />
+    <Project Path="Práctica_1/P1_Ejer02/P1_Ejer02.csproj" Id="e9aa1272-d4ef-49ad-a648-cb3ea1701550" />
   </Folder>
 </Solution>

@@ -45,5 +45,10 @@ namespace P1_Ejer01
             txtSalarioTotal.Text = salarioTotal.ToString(); // S/ 50.00
 
         }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }
