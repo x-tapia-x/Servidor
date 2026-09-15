@@ -50,7 +50,7 @@ namespace P1_Ejer02
             }
             else {
                 // lblPuntuaciones = equipo + ": ganadas(" + ganadas.ToString + ") empatadas("+empatadas.ToString+")";
-                lblPuntuaciones.Text = $"{lblPuntuaciones.Text} {equipo}: ganadas({ganadas}) empatadas({empatadas})";
+                lblPuntuaciones.Text = $"{lblPuntuaciones.Text} {equipo}: ganadas({ganadas}) empatadas({empatadas})\n";
             }
         }
 
