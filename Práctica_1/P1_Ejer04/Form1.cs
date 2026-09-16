@@ -41,8 +41,8 @@ namespace P1_Ejer04
         {
             double f;
             if (double.TryParse(txtF.Text, out f)) {
-                double resultado = (f * 9 / 5) + 32;
-                txtC.Text = $"{resultado} ªF";
+                double resultado = (f - 32) * 5 / 9;
+                txtC.Text = $"{resultado:F2}";
             }
             else {
                 lblInfo.Text = "Error ªF vacio";
@@ -54,8 +54,8 @@ namespace P1_Ejer04
             double c;
             if (double.TryParse(txtC.Text, out c))
             {
-                double resultado = (c - 32) * 5 / 9;
-                txtC.Text = $"{resultado} ªF";
+                double resultado = (c * 9 / 5) + 32;
+                txtF.Text = $"{resultado:F2}";
             }
             else
             {
