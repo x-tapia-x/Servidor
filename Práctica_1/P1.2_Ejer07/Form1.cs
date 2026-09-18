@@ -131,7 +131,7 @@ namespace P1._2_Ejer07
                 lblInfo.Text = "Factor 2 no es un número";
                 return;
             }
-
+            //
 
             if (rdbDivision.Checked)
             {
