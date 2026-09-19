@@ -6,6 +6,7 @@
     <Project Path="P1.1Ejer01/P1.1Ejer01.csproj" Id="80e9c799-7555-4c3d-a344-04a8a74edd39" />
     <Project Path="P1.1_Ejer02/P1.1_Ejer02.csproj" Id="50c80ea8-f806-4e68-9c24-bf446fa91ada" />
     <Project Path="P1.1_Ejer03/P1.1_Ejer03.csproj" Id="73f4006b-3627-4cd0-a77b-da68396d6cdb" />
+    <Project Path="P1.1_Ejer04/P1.1_Ejer04.csproj" Id="3d9b863a-c8c6-40d8-be01-f7cac02e3fbd" />
   </Folder>
   <Folder Name="/Práctica1.2/">
     <Project Path="Práctica_1/P1.2_Ejer05/P1.2_Ejer05.csproj" Id="b6a4c4f9-816d-48cf-9484-b02dafa67b0a" />
