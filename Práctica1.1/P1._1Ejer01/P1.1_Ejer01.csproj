@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{80E9C799-7555-4C3D-A344-04A8A74EDD39}</ProjectGuid>
+    <ProjectGuid>{4F6CBA51-B816-4E31-BC99-C29DB45AA452}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>P1._1Ejer01</RootNamespace>
     <AssemblyName>P1.1Ejer01</AssemblyName>
