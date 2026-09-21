@@ -14,7 +14,7 @@ namespace Ejemplo_POO
     {
         Alumno[] miClase = new Alumno[10];
 
-        Profesor[] profes = new Profesor[10];
+
         int totalAlumnos = 0;
         public FormPrincipal()
         {
@@ -78,8 +78,10 @@ namespace Ejemplo_POO
         private void profesoresToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormProfesores ventanaProfe = new FormProfesores();
-            ventanaProfe.Show();
-            // ventanaProfe.ShowDialog(); // no se puede usar otra ventana que no sea esta
+            // ventanaProfe.Show();
+            ventanaProfe.ShowDialog(); // no se puede usar otra ventana que no sea esta
+
+
         }
     }
 }

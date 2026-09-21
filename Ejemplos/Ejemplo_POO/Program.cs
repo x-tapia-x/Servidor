@@ -8,6 +8,8 @@ namespace Ejemplo_POO
 {
     internal static class Program
     {
+        public static Profesor[] profes = new Profesor[5];
+        public static int totalProfes = 0;
         /// <summary>
         /// Punto de entrada principal para la aplicación.
         /// </summary>
