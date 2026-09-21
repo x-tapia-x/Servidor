@@ -10,11 +10,13 @@ using System.Windows.Forms;
 
 namespace Ejemplo_POO
 {
-    public partial class Form1 : Form
+    public partial class FormPrincipal : Form
     {
         Alumno[] miClase = new Alumno[10];
+
+        Profesor[] profes = new Profesor[10];
         int totalAlumnos = 0;
-        public Form1()
+        public FormPrincipal()
         {
             InitializeComponent();
         }
@@ -71,6 +73,13 @@ namespace Ejemplo_POO
             txtCiclo.Text = miClase[pos].Ciclo;
             txtCurso.Text = Convert.ToString(miClase[pos].Curso);
             
+        }
+
+        private void profesoresToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormProfesores ventanaProfe = new FormProfesores();
+            ventanaProfe.Show();
+            // ventanaProfe.ShowDialog(); // no se puede usar otra ventana que no sea esta
         }
     }
 }
