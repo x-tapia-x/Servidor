@@ -26,14 +26,18 @@ namespace Ejemplo_POO
 
         private void bttAnadir_Click(object sender, EventArgs e)
         {
-            if (rdbTutor.Checked == true){
+            if (rdbTutor.Checked == false){
                 Program.profes[Program.totalProfes] = new Profesor(txtNombre.Text, txtEmail.Text, txtEspecialidad.Text);
 
             } else {
                 Program.profes[Program.totalProfes] = new Tutor(txtNombre.Text, txtEmail.Text, txtEspecialidad.Text, txtCurso.Text);
             }
+            Program.totalProfes++;
 
-
+            txtNombre.Text = "";
+            txtEmail.Text = "";
+            txtEspecialidad.Text = "";
+            txtCurso.Text = "";
         }
 
         private void MsgBox(string v)
@@ -43,7 +47,8 @@ namespace Ejemplo_POO
 
         private void rdbTutor_CheckedChanged(object sender, EventArgs e)
         {
-            // if (rdbTutor.Checked == false) return;
+            if (rdbTutor.Checked == false) return;
+            txtCurso.Enabled = true;
         }
     }
 }

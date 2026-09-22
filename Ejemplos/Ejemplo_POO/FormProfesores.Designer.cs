@@ -57,9 +57,9 @@
             this.grpDatos.Controls.Add(this.txtNombre);
             this.grpDatos.Controls.Add(this.label1);
             this.grpDatos.Location = new System.Drawing.Point(60, 49);
-            this.grpDatos.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grpDatos.Margin = new System.Windows.Forms.Padding(2);
             this.grpDatos.Name = "grpDatos";
-            this.grpDatos.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grpDatos.Padding = new System.Windows.Forms.Padding(2);
             this.grpDatos.Size = new System.Drawing.Size(315, 183);
             this.grpDatos.TabIndex = 3;
             this.grpDatos.TabStop = false;
@@ -68,7 +68,7 @@
             // bttEliminar
             // 
             this.bttEliminar.Location = new System.Drawing.Point(238, 84);
-            this.bttEliminar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.bttEliminar.Margin = new System.Windows.Forms.Padding(2);
             this.bttEliminar.Name = "bttEliminar";
             this.bttEliminar.Size = new System.Drawing.Size(59, 35);
             this.bttEliminar.TabIndex = 10;
@@ -79,7 +79,7 @@
             // 
             this.rdbTutor.AutoSize = true;
             this.rdbTutor.Location = new System.Drawing.Point(114, 120);
-            this.rdbTutor.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.rdbTutor.Margin = new System.Windows.Forms.Padding(2);
             this.rdbTutor.Name = "rdbTutor";
             this.rdbTutor.Size = new System.Drawing.Size(50, 17);
             this.rdbTutor.TabIndex = 11;
@@ -91,7 +91,7 @@
             // bttAnadir
             // 
             this.bttAnadir.Location = new System.Drawing.Point(238, 36);
-            this.bttAnadir.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.bttAnadir.Margin = new System.Windows.Forms.Padding(2);
             this.bttAnadir.Name = "bttAnadir";
             this.bttAnadir.Size = new System.Drawing.Size(59, 37);
             this.bttAnadir.TabIndex = 9;
@@ -101,8 +101,9 @@
             // 
             // txtCurso
             // 
+            this.txtCurso.Enabled = false;
             this.txtCurso.Location = new System.Drawing.Point(85, 147);
-            this.txtCurso.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtCurso.Margin = new System.Windows.Forms.Padding(2);
             this.txtCurso.Name = "txtCurso";
             this.txtCurso.Size = new System.Drawing.Size(127, 20);
             this.txtCurso.TabIndex = 8;
@@ -120,7 +121,7 @@
             // txtEspecialidad
             // 
             this.txtEspecialidad.Location = new System.Drawing.Point(85, 84);
-            this.txtEspecialidad.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtEspecialidad.Margin = new System.Windows.Forms.Padding(2);
             this.txtEspecialidad.Name = "txtEspecialidad";
             this.txtEspecialidad.Size = new System.Drawing.Size(127, 20);
             this.txtEspecialidad.TabIndex = 6;
@@ -138,7 +139,7 @@
             // txtEmail
             // 
             this.txtEmail.Location = new System.Drawing.Point(85, 57);
-            this.txtEmail.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtEmail.Margin = new System.Windows.Forms.Padding(2);
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(127, 20);
             this.txtEmail.TabIndex = 4;
@@ -156,7 +157,7 @@
             // txtNombre
             // 
             this.txtNombre.Location = new System.Drawing.Point(85, 31);
-            this.txtNombre.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtNombre.Margin = new System.Windows.Forms.Padding(2);
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(127, 20);
             this.txtNombre.TabIndex = 2;
@@ -177,7 +178,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(720, 494);
             this.Controls.Add(this.grpDatos);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "FormProfesores";
             this.Text = "Profesores";
             this.Load += new System.EventHandler(this.FormSegundo_Load);

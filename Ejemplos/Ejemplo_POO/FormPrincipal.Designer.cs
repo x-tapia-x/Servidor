@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             this.grpDatos = new System.Windows.Forms.GroupBox();
+            this.bttAñadirTutor = new System.Windows.Forms.Button();
+            this.label5 = new System.Windows.Forms.Label();
+            this.txtTutor = new System.Windows.Forms.TextBox();
             this.bttEliminar = new System.Windows.Forms.Button();
             this.bttAnadir = new System.Windows.Forms.Button();
             this.txtCurso = new System.Windows.Forms.TextBox();
@@ -42,19 +45,18 @@
             this.lstAlumnos = new System.Windows.Forms.ListBox();
             this.menuStrip2 = new System.Windows.Forms.MenuStrip();
             this.profesoresToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
             this.lstProfesores = new System.Windows.Forms.ListBox();
-            this.bttAñadirTutor = new System.Windows.Forms.Button();
+            this.bttQuitarTutor = new System.Windows.Forms.Button();
             this.grpDatos.SuspendLayout();
             this.menuStrip2.SuspendLayout();
             this.SuspendLayout();
             // 
             // grpDatos
             // 
+            this.grpDatos.Controls.Add(this.bttQuitarTutor);
             this.grpDatos.Controls.Add(this.bttAñadirTutor);
             this.grpDatos.Controls.Add(this.label5);
-            this.grpDatos.Controls.Add(this.textBox1);
+            this.grpDatos.Controls.Add(this.txtTutor);
             this.grpDatos.Controls.Add(this.bttEliminar);
             this.grpDatos.Controls.Add(this.bttAnadir);
             this.grpDatos.Controls.Add(this.txtCurso);
@@ -66,18 +68,46 @@
             this.grpDatos.Controls.Add(this.txtNombre);
             this.grpDatos.Controls.Add(this.label1);
             this.grpDatos.Location = new System.Drawing.Point(56, 46);
-            this.grpDatos.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grpDatos.Margin = new System.Windows.Forms.Padding(2);
             this.grpDatos.Name = "grpDatos";
-            this.grpDatos.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grpDatos.Padding = new System.Windows.Forms.Padding(2);
             this.grpDatos.Size = new System.Drawing.Size(224, 260);
             this.grpDatos.TabIndex = 1;
             this.grpDatos.TabStop = false;
             this.grpDatos.Text = "Datos Alumno";
             // 
+            // bttAñadirTutor
+            // 
+            this.bttAñadirTutor.Location = new System.Drawing.Point(17, 219);
+            this.bttAñadirTutor.Name = "bttAñadirTutor";
+            this.bttAñadirTutor.Size = new System.Drawing.Size(95, 23);
+            this.bttAñadirTutor.TabIndex = 13;
+            this.bttAñadirTutor.Text = "Añadir Tutor";
+            this.bttAñadirTutor.UseVisualStyleBackColor = true;
+            this.bttAñadirTutor.Click += new System.EventHandler(this.bttAñadirTutor_Click);
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(14, 184);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(35, 13);
+            this.label5.TabIndex = 12;
+            this.label5.Text = "Tutor:";
+            // 
+            // txtTutor
+            // 
+            this.txtTutor.Location = new System.Drawing.Point(76, 181);
+            this.txtTutor.Margin = new System.Windows.Forms.Padding(2);
+            this.txtTutor.Name = "txtTutor";
+            this.txtTutor.Size = new System.Drawing.Size(127, 20);
+            this.txtTutor.TabIndex = 11;
+            // 
             // bttEliminar
             // 
             this.bttEliminar.Location = new System.Drawing.Point(102, 139);
-            this.bttEliminar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.bttEliminar.Margin = new System.Windows.Forms.Padding(2);
             this.bttEliminar.Name = "bttEliminar";
             this.bttEliminar.Size = new System.Drawing.Size(54, 20);
             this.bttEliminar.TabIndex = 10;
@@ -88,7 +118,7 @@
             // bttAnadir
             // 
             this.bttAnadir.Location = new System.Drawing.Point(26, 139);
-            this.bttAnadir.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.bttAnadir.Margin = new System.Windows.Forms.Padding(2);
             this.bttAnadir.Name = "bttAnadir";
             this.bttAnadir.Size = new System.Drawing.Size(54, 20);
             this.bttAnadir.TabIndex = 9;
@@ -99,7 +129,7 @@
             // txtCurso
             // 
             this.txtCurso.Location = new System.Drawing.Point(76, 111);
-            this.txtCurso.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtCurso.Margin = new System.Windows.Forms.Padding(2);
             this.txtCurso.Name = "txtCurso";
             this.txtCurso.Size = new System.Drawing.Size(43, 20);
             this.txtCurso.TabIndex = 8;
@@ -117,7 +147,7 @@
             // txtCiclo
             // 
             this.txtCiclo.Location = new System.Drawing.Point(76, 84);
-            this.txtCiclo.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtCiclo.Margin = new System.Windows.Forms.Padding(2);
             this.txtCiclo.Name = "txtCiclo";
             this.txtCiclo.Size = new System.Drawing.Size(127, 20);
             this.txtCiclo.TabIndex = 6;
@@ -135,7 +165,7 @@
             // txtEmail
             // 
             this.txtEmail.Location = new System.Drawing.Point(76, 57);
-            this.txtEmail.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtEmail.Margin = new System.Windows.Forms.Padding(2);
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(127, 20);
             this.txtEmail.TabIndex = 4;
@@ -153,7 +183,7 @@
             // txtNombre
             // 
             this.txtNombre.Location = new System.Drawing.Point(76, 31);
-            this.txtNombre.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.txtNombre.Margin = new System.Windows.Forms.Padding(2);
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(127, 20);
             this.txtNombre.TabIndex = 2;
@@ -172,7 +202,7 @@
             // 
             this.lstAlumnos.FormattingEnabled = true;
             this.lstAlumnos.Location = new System.Drawing.Point(362, 46);
-            this.lstAlumnos.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.lstAlumnos.Margin = new System.Windows.Forms.Padding(2);
             this.lstAlumnos.Name = "lstAlumnos";
             this.lstAlumnos.Size = new System.Drawing.Size(194, 186);
             this.lstAlumnos.TabIndex = 2;
@@ -198,24 +228,6 @@
             this.profesoresToolStripMenuItem.Text = "Profesores";
             this.profesoresToolStripMenuItem.Click += new System.EventHandler(this.profesoresToolStripMenuItem_Click);
             // 
-            // textBox1
-            // 
-            this.textBox1.Location = new System.Drawing.Point(76, 181);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(2);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(127, 20);
-            this.textBox1.TabIndex = 11;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(14, 184);
-            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(35, 13);
-            this.label5.TabIndex = 12;
-            this.label5.Text = "Tutor:";
-            // 
             // lstProfesores
             // 
             this.lstProfesores.FormattingEnabled = true;
@@ -225,14 +237,15 @@
             this.lstProfesores.Size = new System.Drawing.Size(194, 186);
             this.lstProfesores.TabIndex = 6;
             // 
-            // bttAñadirTutor
+            // bttQuitarTutor
             // 
-            this.bttAñadirTutor.Location = new System.Drawing.Point(61, 217);
-            this.bttAñadirTutor.Name = "bttAñadirTutor";
-            this.bttAñadirTutor.Size = new System.Drawing.Size(95, 23);
-            this.bttAñadirTutor.TabIndex = 13;
-            this.bttAñadirTutor.Text = "Añadir Tutor";
-            this.bttAñadirTutor.UseVisualStyleBackColor = true;
+            this.bttQuitarTutor.Location = new System.Drawing.Point(118, 219);
+            this.bttQuitarTutor.Name = "bttQuitarTutor";
+            this.bttQuitarTutor.Size = new System.Drawing.Size(95, 23);
+            this.bttQuitarTutor.TabIndex = 14;
+            this.bttQuitarTutor.Text = "Quitar Tutor";
+            this.bttQuitarTutor.UseVisualStyleBackColor = true;
+            this.bttQuitarTutor.Click += new System.EventHandler(this.bttQuitarTutor_Click);
             // 
             // FormPrincipal
             // 
@@ -243,7 +256,7 @@
             this.Controls.Add(this.menuStrip2);
             this.Controls.Add(this.lstAlumnos);
             this.Controls.Add(this.grpDatos);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "FormPrincipal";
             this.Text = "Alumno";
             this.Load += new System.EventHandler(this.Form1_Load);
@@ -273,8 +286,9 @@
         private System.Windows.Forms.ToolStripMenuItem profesoresToolStripMenuItem;
         private System.Windows.Forms.Button bttAñadirTutor;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtTutor;
         private System.Windows.Forms.ListBox lstProfesores;
+        private System.Windows.Forms.Button bttQuitarTutor;
     }
 }
 
