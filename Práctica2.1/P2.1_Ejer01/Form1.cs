@@ -53,6 +53,7 @@ namespace P2._1_Ejer01
             }
 
             personas[totalPersonas++] = new Persona(nombre, apellidos, edad, dni);
+            clean_TextBox();
         }
 
         private void visualizar(int pos) { 
@@ -61,11 +62,39 @@ namespace P2._1_Ejer01
 
         private void bttVisualizar_Click(object sender, EventArgs e)
         {
+            
             txtNombre.Text = personas[posVisualizar].Nombre;
             txtApellidos.Text = personas[posVisualizar].Apellidos;
             txtDNI.Text = personas[posVisualizar].Dni;
             txtEdad.Text = $"{personas[posVisualizar].Edad}";
+            
             posVisualizar++;
+            bttVisualizar.Text = "Siguiente";
+            txtPersonas.Text = $"{posVisualizar}/{totalPersonas}";
+            if (posVisualizar == totalPersonas)
+            {
+                posVisualizar = 0;
+                bttVisualizar.Text = "Visualizar";
+            }
+        }
+
+        private void clean_TextBox()
+        {
+            foreach (Control c in this.Controls)
+            {
+                if (c.GetType().Name == "TextBox")
+                {
+                    c.Text = "";
+                }
+            }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            personas[totalPersonas++] = new Persona("Geison", "Tapia", 22, "12345678G");
+            personas[totalPersonas++] = new Persona("Gio", "Siradze", 22, "87654321G");
+            personas[totalPersonas++] = new Persona("Alicia", "Diego", 22, "12341234A");
+            personas[totalPersonas++] = new Persona("Aarón ", "Morales", 22, "12121212A");
         }
     }
 }
