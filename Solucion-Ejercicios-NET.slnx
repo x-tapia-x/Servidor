@@ -21,4 +21,7 @@
     <Project Path="Práctica1.2/P1.2_Ejer06/P1.2_Ejer06.csproj" Id="540cf39a-24fa-4219-b77c-05b8b998e47f" />
     <Project Path="Práctica1.2/P1.2_Ejer07/P1.2_Ejer07.csproj" Id="a7effd9f-76e0-43d8-97c4-eebd8f5ab2d9" />
   </Folder>
+  <Folder Name="/Práctica2.1/">
+    <Project Path="Práctica2.1/P2.1_Ejer01/P2.1_Ejer01.csproj" Id="c44648aa-0a6c-4f84-bccb-0ef376555c96" />
+  </Folder>
 </Solution>
