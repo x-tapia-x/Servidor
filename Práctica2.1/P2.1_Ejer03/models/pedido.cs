@@ -8,9 +8,10 @@ namespace P2._1_Ejer03.models
 {
     internal class Pedido
     {
-        int tipoMasa;
-        int refreso;
-        int[] ingredientes;
+        string tipoMasa;
+        string ensalada;
+        string refreso;
+        string[] ingredientes;
 
     }
 }

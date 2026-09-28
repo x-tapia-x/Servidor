@@ -47,7 +47,7 @@ namespace P1._2_Ejer07
         {
             int factor1, factor2, resultado;
 
-            if (!rdbDivision.Checked) return;
+            if (!rdbSuma.Checked) return;
 
             if (!int.TryParse(txtFactor1.Text, out factor1))
             {
@@ -71,7 +71,7 @@ namespace P1._2_Ejer07
         {
             int factor1, factor2, resultado;
 
-            if (!rdbDivision.Checked) return;
+            if (!rdbResta.Checked) return;
 
             if (!int.TryParse(txtFactor1.Text, out factor1))
             {
@@ -95,7 +95,7 @@ namespace P1._2_Ejer07
         {
             int factor1, factor2, resultado;
 
-            if (!rdbDivision.Checked) return;
+            if (!rdbProducto.Checked) return;
 
             if (!int.TryParse(txtFactor1.Text, out factor1))
             {
@@ -139,6 +139,11 @@ namespace P1._2_Ejer07
                 txtResultado.Text = $"{resultado}";
                 return;
             }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
