@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/Ejemplos/">
+    <Project Path="Ejemplos/EjemploColecciones/EjemploColecciones.csproj" Id="d693281e-e37c-43ad-ac64-bfcb35945b51" />
     <Project Path="Ejemplos/EjemploHerencia/EjemploHerencia.csproj" Id="04f379e1-cca4-4835-b521-fa9dd6183918" />
     <Project Path="Ejemplos/Ejemplo_POO/Ejemplo_POO.csproj" Id="0da55f10-fa2c-4873-a5dd-9bd192380998" />
   </Folder>

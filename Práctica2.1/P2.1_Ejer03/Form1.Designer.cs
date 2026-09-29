@@ -31,7 +31,6 @@
             this.grpMesas = new System.Windows.Forms.GroupBox();
             this.bttServida = new System.Windows.Forms.Button();
             this.bttNueva = new System.Windows.Forms.Button();
-            this.lstPedido = new System.Windows.Forms.ListBox();
             this.lstPendienteServir = new System.Windows.Forms.ListBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -55,6 +54,7 @@
             this.grpMesa = new System.Windows.Forms.GroupBox();
             this.txtNumMesa = new System.Windows.Forms.TextBox();
             this.lblNumMesa = new System.Windows.Forms.Label();
+            this.txtPedido = new System.Windows.Forms.TextBox();
             this.grpMesas.SuspendLayout();
             this.grpTipoMesa.SuspendLayout();
             this.grpEnsalada.SuspendLayout();
@@ -65,9 +65,9 @@
             // 
             // grpMesas
             // 
+            this.grpMesas.Controls.Add(this.txtPedido);
             this.grpMesas.Controls.Add(this.bttServida);
             this.grpMesas.Controls.Add(this.bttNueva);
-            this.grpMesas.Controls.Add(this.lstPedido);
             this.grpMesas.Controls.Add(this.lstPendienteServir);
             this.grpMesas.Controls.Add(this.label2);
             this.grpMesas.Controls.Add(this.label1);
@@ -100,14 +100,6 @@
             this.bttNueva.UseVisualStyleBackColor = true;
             this.bttNueva.Click += new System.EventHandler(this.bttNueva_Click);
             // 
-            // lstPedido
-            // 
-            this.lstPedido.FormattingEnabled = true;
-            this.lstPedido.Location = new System.Drawing.Point(140, 35);
-            this.lstPedido.Name = "lstPedido";
-            this.lstPedido.Size = new System.Drawing.Size(120, 199);
-            this.lstPedido.TabIndex = 5;
-            // 
             // lstPendienteServir
             // 
             this.lstPendienteServir.FormattingEnabled = true;
@@ -115,6 +107,7 @@
             this.lstPendienteServir.Name = "lstPendienteServir";
             this.lstPendienteServir.Size = new System.Drawing.Size(120, 199);
             this.lstPendienteServir.TabIndex = 4;
+            this.lstPendienteServir.SelectedIndexChanged += new System.EventHandler(this.lstPendienteServir_SelectedIndexChanged);
             // 
             // label2
             // 
@@ -349,6 +342,14 @@
             this.lblNumMesa.TabIndex = 0;
             this.lblNumMesa.Text = "Número de Mesa";
             // 
+            // txtPedido
+            // 
+            this.txtPedido.Location = new System.Drawing.Point(140, 35);
+            this.txtPedido.Multiline = true;
+            this.txtPedido.Name = "txtPedido";
+            this.txtPedido.Size = new System.Drawing.Size(121, 198);
+            this.txtPedido.TabIndex = 8;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -385,7 +386,6 @@
         private System.Windows.Forms.GroupBox grpMesas;
         private System.Windows.Forms.Button bttServida;
         private System.Windows.Forms.Button bttNueva;
-        private System.Windows.Forms.ListBox lstPedido;
         private System.Windows.Forms.ListBox lstPendienteServir;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
@@ -409,6 +409,7 @@
         private System.Windows.Forms.GroupBox grpMesa;
         private System.Windows.Forms.Label lblNumMesa;
         private System.Windows.Forms.TextBox txtNumMesa;
+        private System.Windows.Forms.TextBox txtPedido;
     }
 }
 
