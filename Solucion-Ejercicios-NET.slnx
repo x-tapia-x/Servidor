@@ -2,7 +2,9 @@
   <Folder Name="/Ejemplos/">
     <Project Path="Ejemplos/EjemploColecciones/EjemploColecciones.csproj" Id="d693281e-e37c-43ad-ac64-bfcb35945b51" />
     <Project Path="Ejemplos/EjemploHerencia/EjemploHerencia.csproj" Id="04f379e1-cca4-4835-b521-fa9dd6183918" />
+    <Project Path="Ejemplos/Ejemplo_Excepciones/Ejemplo_Excepciones.csproj" Id="aa286f14-a14b-4e40-91ad-acfd3c8fe5b7" />
     <Project Path="Ejemplos/Ejemplo_POO/Ejemplo_POO.csproj" Id="0da55f10-fa2c-4873-a5dd-9bd192380998" />
+    <Project Path="Ejemplos/Interfaces/Interfaces.csproj" Id="892b9867-66a5-4a6c-856c-f891f1d9c67c" />
   </Folder>
 
   <Folder Name="/Práctica1.1/">
