@@ -29,4 +29,10 @@
     <Project Path="Práctica2.1/P2.1_Ejer01/P2.1_Ejer01.csproj" Id="c44648aa-0a6c-4f84-bccb-0ef376555c96" />
     <Project Path="Práctica2.1/P2.1_Ejer03/P2.1_Ejer03.csproj" Id="66c6db98-61c0-4549-8ffa-411e263f3eb1" />
   </Folder>
+  <Folder Name="/Práctica2.2/">
+    <Project Path="Práctica2.2/Gestion de Vehiculos/Gestion de Vehiculos.csproj" Id="0eb6ad19-90d1-4572-b167-ef6f1299583b" />
+  </Folder>
+  <Folder Name="/Práctica3/">
+    <Project Path="Práctica3/TiendaDeQuesos/TiendaDeQuesos.csproj" Id="7bd4e07a-7614-40d6-928d-6d93c392d44c" />
+  </Folder>
 </Solution>
