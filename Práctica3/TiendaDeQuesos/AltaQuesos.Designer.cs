@@ -1,6 +1,6 @@
 ﻿namespace TiendaDeQuesos
 {
-    partial class Quesos
+    partial class AltaQuesos
     {
         /// <summary>
         /// Variable del diseñador necesaria.

@@ -46,18 +46,36 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Strock.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Strock.Designer.cs">
+      <DependentUpon>Strock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmMiTienda.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmMiTienda.Designer.cs">
+      <DependentUpon>FrmMiTienda.cs</DependentUpon>
+    </Compile>
     <Compile Include="Models\Artesano.cs" />
     <Compile Include="Models\Importación.cs" />
     <Compile Include="Models\Normal.cs" />
     <Compile Include="Models\Queso.cs" />
-    <Compile Include="Quesos.cs">
+    <Compile Include="AltaQuesos.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Quesos.Designer.cs">
-      <DependentUpon>Quesos.cs</DependentUpon>
+    <Compile Include="AltaQuesos.Designer.cs">
+      <DependentUpon>AltaQuesos.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Strock.resx">
+      <DependentUpon>Strock.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMiTienda.resx">
+      <DependentUpon>FrmMiTienda.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -67,8 +85,8 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Quesos.resx">
-      <DependentUpon>Quesos.cs</DependentUpon>
+    <EmbeddedResource Include="AltaQuesos.resx">
+      <DependentUpon>AltaQuesos.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

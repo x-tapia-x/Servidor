@@ -21,8 +21,6 @@ namespace TiendaDeQuesos.Models
             this.Lote = lote;
             this.Peso = peso;
             this.Fecha = fecha;
-            this.Origen = origen;
-            this.Procedencia = procedencia;
         }
 
         public string Marca { get => marca; set => marca = value; }
@@ -30,7 +28,5 @@ namespace TiendaDeQuesos.Models
         public int Lote { get => lote; set => lote = value; }
         public double Peso { get => peso; set => peso = value; }
         public DateTime Fecha { get => fecha; set => fecha = value; }
-        public string Origen { get => origen; set => origen = value; }
-        public string Procedencia { get => procedencia; set => procedencia = value; }
     }
 }

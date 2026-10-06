@@ -34,5 +34,6 @@
   </Folder>
   <Folder Name="/Práctica3/">
     <Project Path="Práctica3/TiendaDeQuesos/TiendaDeQuesos.csproj" Id="7bd4e07a-7614-40d6-928d-6d93c392d44c" />
+    <Project Path="Práctica3/TiendaQuesos/TiendaQuesos.csproj" Id="255b95b1-2d20-4ac6-bb17-84bb52345b62" />
   </Folder>
 </Solution>

@@ -12,17 +12,19 @@ using TiendaDeQuesos.Models;
 
 namespace TiendaDeQuesos
 {
-    public partial class Quesos : Form
+    public partial class AltaQuesos : Form
     {
         List<Queso> quesos = new List<Queso>();
 
-        public Quesos()
+        public AltaQuesos()
         {
             InitializeComponent();
         }
 
         private void Quesos_Load(object sender, EventArgs e)
         {
+            // FormMiTienda miTienda = new FormMiTienda();
+            // miTienda.Show();
 
         }
 
@@ -38,24 +40,24 @@ namespace TiendaDeQuesos
 
             if (rdbNormal.Checked)
             {
-                quesos.Add(new Normal());
+               /* quesos.Add(new Normal());*/
             }
             else {
                 if (rdbArtesano.Checked)
                 {
-                    quesos.Add(new Artesano());
+                    /* quesos.Add(new Artesano()); */
                 }
                 else
                 {
                     if (rdbImportacion.Checked)
                     {
-                        quesos.Add(new Importación());
+                        /* quesos.Add(new Importación()); */
                     }
                 }
 
             }
 
-            quesos.Add(new Normal());
+            /* quesos.Add(new Normal()); */
 
         }
     }

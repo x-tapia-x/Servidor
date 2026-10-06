@@ -16,7 +16,7 @@ namespace TiendaDeQuesos
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Quesos());
+            Application.Run(new frmMiTienda());
         }
     }
 }
