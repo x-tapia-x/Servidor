@@ -1,21 +1,23 @@
 <Solution>
-  <Folder Name="/Ejemplos/">
+  <Folder Name="/1EV/">
+    <Project Path="1EV/EjemploWeb1/EjemploWeb1.csproj" Id="034c3437-8fc6-4c91-a97d-e104a1d10e4a" />
+  </Folder>
+  <Folder Name="/ANTES/" />
+  <Folder Name="/ANTES/Ejemplos/">
     <Project Path="Ejemplos/EjemploColecciones/EjemploColecciones.csproj" Id="d693281e-e37c-43ad-ac64-bfcb35945b51" />
     <Project Path="Ejemplos/EjemploHerencia/EjemploHerencia.csproj" Id="04f379e1-cca4-4835-b521-fa9dd6183918" />
     <Project Path="Ejemplos/Ejemplo_Excepciones/Ejemplo_Excepciones.csproj" Id="aa286f14-a14b-4e40-91ad-acfd3c8fe5b7" />
     <Project Path="Ejemplos/Ejemplo_POO/Ejemplo_POO.csproj" Id="0da55f10-fa2c-4873-a5dd-9bd192380998" />
     <Project Path="Ejemplos/Interfaces/Interfaces.csproj" Id="892b9867-66a5-4a6c-856c-f891f1d9c67c" />
   </Folder>
-
-  <Folder Name="/Práctica1.1/">
+  <Folder Name="/ANTES/Práctica1.1/">
     <Project Path="Práctica1.1/P1.1_Ejer02/P1.1_Ejer02.csproj" Id="50c80ea8-f806-4e68-9c24-bf446fa91ada" />
     <Project Path="Práctica1.1/P1.1_Ejer03/P1.1_Ejer03.csproj" Id="73f4006b-3627-4cd0-a77b-da68396d6cdb" />
     <Project Path="Práctica1.1/P1.1_Ejer04/P1.1_Ejer04.csproj" Id="3d9b863a-c8c6-40d8-be01-f7cac02e3fbd" />
     <Project Path="Práctica1.1/P1.1_Ejer05/P1.1_Ejer05.csproj" Id="b9e33cf5-82c4-49c8-a4cf-58cb87ca2e05" />
     <Project Path="Práctica1.1/P1._1Ejer01/P1.1_Ejer01.csproj" Id="4f6cba51-b816-4e31-bc99-c29db45aa452" />
   </Folder>
-
-  <Folder Name="/Práctica1.2/">
+  <Folder Name="/ANTES/Práctica1.2/">
     <Project Path="Práctica1.2/P1.2_Ejer01/P1.2_Ejer01.csproj" Id="b6a02a5b-4cc0-4cb3-aba1-3f65733f8bca" />
     <Project Path="Práctica1.2/P1.2_Ejer02/P1.2_Ejer02.csproj" Id="e9aa1272-d4ef-49ad-a648-cb3ea1701550" />
     <Project Path="Práctica1.2/P1.2_Ejer03/P1.2_Ejer03.csproj" Id="7a4fdb36-f02f-4051-a06b-38d09d61a7c6" />
@@ -24,15 +26,15 @@
     <Project Path="Práctica1.2/P1.2_Ejer06/P1.2_Ejer06.csproj" Id="540cf39a-24fa-4219-b77c-05b8b998e47f" />
     <Project Path="Práctica1.2/P1.2_Ejer07/P1.2_Ejer07.csproj" Id="a7effd9f-76e0-43d8-97c4-eebd8f5ab2d9" />
   </Folder>
-  <Folder Name="/Práctica2.1/">
+  <Folder Name="/ANTES/Práctica2.1/">
     <Project Path="P2.1_Ejer02/P2.1_Ejer02.csproj" Id="df9b1b64-ddd0-4dee-8905-fe9c691f40d1" />
     <Project Path="Práctica2.1/P2.1_Ejer01/P2.1_Ejer01.csproj" Id="c44648aa-0a6c-4f84-bccb-0ef376555c96" />
     <Project Path="Práctica2.1/P2.1_Ejer03/P2.1_Ejer03.csproj" Id="66c6db98-61c0-4549-8ffa-411e263f3eb1" />
   </Folder>
-  <Folder Name="/Práctica2.2/">
+  <Folder Name="/ANTES/Práctica2.2/">
     <Project Path="Práctica2.2/Gestion de Vehiculos/Gestion de Vehiculos.csproj" Id="0eb6ad19-90d1-4572-b167-ef6f1299583b" />
   </Folder>
-  <Folder Name="/Práctica3/">
+  <Folder Name="/ANTES/Práctica3/">
     <Project Path="Práctica3/TiendaDeQuesos/TiendaDeQuesos.csproj" Id="7bd4e07a-7614-40d6-928d-6d93c392d44c" />
     <Project Path="Práctica3/TiendaQuesos/TiendaQuesos.csproj" Id="255b95b1-2d20-4ac6-bb17-84bb52345b62" />
   </Folder>
