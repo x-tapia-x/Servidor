@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/1EV/">
     <Project Path="1EV/EjemploWeb1/EjemploWeb1.csproj" Id="034c3437-8fc6-4c91-a97d-e104a1d10e4a" />
+    <Project Path="1EV/EjemploWeb2/EjemploWeb2.csproj" Id="095f5f21-c8f6-4daf-b701-2d3abc771dd5" />
   </Folder>
   <Folder Name="/ANTES/" />
   <Folder Name="/ANTES/Ejemplos/">

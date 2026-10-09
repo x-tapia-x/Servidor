@@ -13,6 +13,8 @@ namespace EjemploWeb1.Controllers
 
         public IActionResult Saludame()
         {
+            ViewData["fecha"] = DateTime.Today;
+            ViewBag.nombre = "Rosa";
             return View();
         }
 
