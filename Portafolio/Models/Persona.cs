@@ -2,8 +2,8 @@
 {
     public class Persona
     {
-        public string nombre { get; set; }
-        public int edad { get; set; }
-        public string foto { get; set; }
+        public string Nombre { get; set; }
+        public int Edad { get; set; }
+        public string Foto { get; set; }
     }
 }
