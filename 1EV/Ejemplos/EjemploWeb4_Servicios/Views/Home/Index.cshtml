@@ -1,0 +1,27 @@
+﻿@model List<EjemploWeb4_Servicios.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h2>Listado de Usuarios</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nickname</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model)
+        {
+            <tr>
+                <td>@usuario.Nickname</td>
+                <td>@usuario.Name</td>
+                <td>@usuario.Email</td>
+            </tr>
+        }
+    </tbody>
+</table>

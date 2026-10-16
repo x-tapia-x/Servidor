@@ -1,0 +1,35 @@
+﻿@model EjemploWeb3_PasandoListas.Models.TodoViewModel
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!-- <partial name="Index" model="Model.Usuarios"/> -->
+<h2>Listado de Usuarios</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nickname</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model.Usuarios)
+        {
+            <tr>
+                <td>@usuario.Nickname</td>
+                <td>@usuario.Name</td>
+                <td>@usuario.Email</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+<h1>Tutor del grupo</h1>
+<p>Nombre: @Model.Tutor.Name</p>
+<p>Email: @Model.Tutor.Email</p>
+<p>Especialidad: @Model.Tutor.Especialidad</p>
