@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Practica2_1_1.Models;
 using Practica2_1_1.Servicios;
 
 namespace MiPortafolio2.Controllers
@@ -8,12 +9,28 @@ namespace MiPortafolio2.Controllers
     {
         // GET: Producto
         RepositorioProductos miRepo;
-        public ProductoController(RepositorioProductos repo) { 
+        public ProductoController(RepositorioProductos repo)
+        {
             miRepo = repo;
         }
+
+        // Justificación: No se deben instanciar ni almacenar listas directamente en las acciones del controlador 
+        // porque viola el Principio de Responsabilidad Única (SRP). El controlador solo debe encargarse de recibir 
+        // la petición, coordinar con la capa de datos/servicio y retornar la vista. Crear o almacenar datos aquí 
+        // acopla el código, impide la reutilización de datos en otros controladores y dificulta las pruebas unitarias.
         public ActionResult Index()
         {
-            return View(miRepo.getProductos());
+            // MAL: Crear la lista manualmente dentro de la acción
+            /*
+            List<Producto> productos = new List<Producto>()
+            {
+                new Producto { Id = 1, Nombre = "Portátil", Precio = 850 }
+            };
+            */
+            // BIEN: La acción solo le pide los datos al servicio
+            List<Producto> productos = miRepo.getProductos();
+
+            return View(productos);
         }
 
         // GET: Producto/Details/5

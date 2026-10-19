@@ -7,11 +7,6 @@ namespace Practica2_1_1.Controllers
 {
     public class HomeController : Controller
     {
-        RepositorioProductos miRepo;
-        public HomeController(RepositorioProductos repo)
-        {
-            miRepo = repo;
-        }
 
         public IActionResult Index()
         {
