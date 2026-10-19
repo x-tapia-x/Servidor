@@ -24,10 +24,7 @@
                         <!--
                             string resultado = string.Join(", ", experiencias);
                         -->
-                        @foreach (var stck in proyecto.Stack)
-                        {
-                          @stck,
-                        }
+                        @string.Join(", ", proyecto.Stack)
                         <br>
                         <span class="session">Experiencia:</span><br />
                         @foreach (var exp in proyecto.Experiencia)
