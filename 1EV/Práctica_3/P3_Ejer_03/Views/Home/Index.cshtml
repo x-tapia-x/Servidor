@@ -1,0 +1,37 @@
+﻿@model P3_Ejer_03.Models.Usuario
+@{
+    ViewData["Title"] = "Home Page";
+}
+<form asp-controller="Home" asp-action="AboutMeFrm" method="post" class="needs-validation" novalidate>
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label">Nombre</label>
+        <input asp-for="Nombre" class="form-control" placeholder="Ingresa tu nombre" required />
+    </div>
+
+    <label class="form-label d-block">Aficiones:</label>
+
+    <div class="form-check form-check-inline">
+        <input class="form-check-input" type="checkbox" name="Aficiones" value="Deportes" id="aficionDeportes">
+        <label class="form-check-label" for="aficionDeportes">Deportes</label>
+    </div>
+
+    <div class="form-check form-check-inline">
+        <input class="form-check-input" type="checkbox" name="Aficiones" value="Lectura" id="aficionLectura">
+        <label class="form-check-label" for="aficionLectura">Lectura</label>
+    </div>
+
+    <div class="form-check form-check-inline">
+        <input class="form-check-input" type="checkbox" name="Aficiones" value="Música" id="aficionMusica">
+        <label class="form-check-label" for="aficionMusica">Música</label>
+    </div>
+
+    <div class="form-check form-check-inline">
+        <input class="form-check-input" type="checkbox" name="Aficiones" value="Viajes" id="aficionViajes">
+        <label class="form-check-label" for="aficionViajes">Viajes</label>
+    </div>
+    <div class="d-grid gap-2 d-md-flex justify-content-md-end pt-2">
+        <button type="submit" class="btn btn-primary px-4">Enviar Formulario</button>
+    </div>
+</div>
+
+</form>

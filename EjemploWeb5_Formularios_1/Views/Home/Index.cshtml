@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <a asp-controller="Home" asp-action="AboutMe" asp-route-Edad=34 asp-route-Color="Azul">About Me</a>
+</div>
+
+<form asp-controller="Home" asp-action="AboutMeFrm" method="post" class="needs-validation" novalidate>
+    <div class="mb-3">
+        <label for="Nombre" class="form-label">Nombre</label>
+        <input type="text" name="Nombre" class="form-control" placeholder="Ingresa tu nombre" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="Email" class="form-label">Email Address</label>
+        <input type="email" name="Email" class="form-control" placeholder="ejemplo@correo.com" required>
+    </div>
+    <div class="mb-3">
+        <label for="Edad" class="form-label">Edad</label>
+        <input type="Number" name="Edad" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label d-block">Idiomas que hablas:</label>
+
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="IdiomaIngles" name="Idiomas" value="Ingles">
+            <label class="form-check-label" for="IdiomaIngles">Inglés</label>
+        </div>
+
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="IdiomaEspanol" name="Idiomas" value="Espanol">
+            <label class="form-check-label" for="IdiomaEspanol">Español</label>
+        </div>
+
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="IdiomaFrances" name="Idiomas" value="Frances">
+            <label class="form-check-label" for="IdiomaFrances">Francés</label>
+        </div>
+    </div>
+    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <button type="submit" class="btn btn-primary px-4">Aceptar</button>
+    </div>
+</form>

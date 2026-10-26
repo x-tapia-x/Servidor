@@ -6,12 +6,18 @@
     <Project Path="Portafolio/Portafolio.csproj" Id="8eb964cc-6ca5-4b2c-b313-9f59e9664c03" />
   </Folder>
   <Folder Name="/1EV/Ejemplos/">
+    <Project Path="1EV/Ejemplos/checkradios/checkradios.csproj" />
+    <Project Path="1EV/Ejemplos/EjemFormulario/EjemFormulario.csproj" />
     <Project Path="1EV/Ejemplos/EjemploServiciosTipo/EjemploServiciosTipo.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb1/EjemploWeb1.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb2/EjemploWeb2.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb3_PasandoListas/EjemploWeb3_PasandoListas.csproj" Id="343759c5-ae9d-42fe-8c23-21b9cd14989a" />
     <Project Path="1EV/Ejemplos/EjemploWeb4_Servicios/EjemploWeb4_Servicios.csproj" Id="e92ad1d0-2bf6-4e14-96f3-de983af5cf5f" />
     <Project Path="1EV/Ejemplos/EjemploWeb4_ServiciosInterfaces/EjemploWeb4_ServiciosInterfaces.csproj" />
+    <Project Path="EjemploWeb5_Formularios_1/EjemploWeb5_Formularios_1.csproj" Id="913c8f0d-70fa-4d57-9a46-ed225c32a5d9" />
+  </Folder>
+  <Folder Name="/1EV/Práctica_3/">
+    <Project Path="1EV/Práctica_3/P3_Ejer_03/P3_Ejer_03.csproj" Id="6ada75e0-c5c1-47c7-affd-c532fa52ff72" />
   </Folder>
   <Folder Name="/ANTES/" />
   <Folder Name="/ANTES/Ejemplos/">
