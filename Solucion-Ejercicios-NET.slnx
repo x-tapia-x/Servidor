@@ -6,6 +6,7 @@
     <Project Path="Portafolio/Portafolio.csproj" Id="8eb964cc-6ca5-4b2c-b313-9f59e9664c03" />
   </Folder>
   <Folder Name="/1EV/Ejemplos/">
+    <Project Path="1EV/Ejemplos/EjemploServiciosTipo/EjemploServiciosTipo.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb1/EjemploWeb1.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb2/EjemploWeb2.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb3_PasandoListas/EjemploWeb3_PasandoListas.csproj" Id="343759c5-ae9d-42fe-8c23-21b9cd14989a" />
