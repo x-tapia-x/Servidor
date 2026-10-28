@@ -1,0 +1,34 @@
+﻿@model P3_Ejer_02.Models.Usuario
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@Model.Nombre
+
+
+@if(Model.Aficiones == null || Model.Aficiones.Length == 0)
+{
+    <p>@Model.Nombre, eres un soso</p>
+}
+else
+{
+    <ul>
+        @foreach (var a in Model.Aficiones)
+        {
+            <li>@a</li>
+        }
+    </ul>
+    if (Model.Aficiones.Length == 1)
+    {
+        <p>@Model.Nombre, deberias buscar más aficiones</p>
+    }
+    else
+    {
+        if (Model.Aficiones.Length == 5)
+        {
+            <p>@Model.Nombre, creo que tienes demasiadas aficiones</p>
+        }
+    }
+}

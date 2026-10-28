@@ -1,0 +1,74 @@
+﻿@model P3_Ejer_03.Models.Usuario;
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0 fw-bold">Datos Registrados</h4>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <!-- Nombre -->
+                    <div class="mb-3">
+                        <span class="text-muted small d-block">Nombre</span>
+                        <strong class="fs-5 text-dark">@Model.Nombre</strong>
+                    </div>
+                    <hr class="my-2 text-muted">
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <span class="text-muted small d-block">Correo Electrónico</span>
+                        <span class="fs-6 text-dark">@Model.Email</span>
+                    </div>
+                    <hr class="my-2 text-muted">
+
+                    <!-- Edad -->
+                    <div class="mb-3">
+                        <span class="text-muted small d-block">Edad</span>
+                        <span class="fs-6 text-dark">@Model.Edad años</span>
+                    </div>
+                    <hr class="my-2 text-muted">
+
+                    <!-- Sexo -->
+                    <div class="mb-3">
+                        <span class="text-muted small d-block">Sexo</span>
+                        <span class="badge bg-secondary">@Model.Sexo</span>
+                    </div>
+                    <hr class="my-2 text-muted">
+
+                    <!-- Tema de Interés -->
+                    <div class="mb-3">
+                        <span class="text-muted small d-block">Tema de Interés</span>
+                        <span class="badge bg-info text-dark">@Model.TemaInteres</span>
+                    </div>
+                    <hr class="my-2 text-muted">
+
+                    <!-- Aficiones -->
+                    <div class="mb-3">
+                        <span class="text-muted small d-block mb-1">Aficiones</span>
+                        <div>
+                           @if (Model.Aficiones != null && Model.Aficiones.Length > 0)
+                            {
+                                @foreach (var a in Model.Aficiones)
+                                {
+                                    <span class="badge bg-light text-dark border me-1">@a</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Ninguna afición seleccionada</span>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Botón para volver -->
+                    <div class="d-grid mt-4">
+                        <a href="#" class="btn btn-outline-primary fw-semibold">Volver al Formulario</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+﻿@model P3_Ejer_04.Models.Alumno
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Respuesta Registrada</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                
+                @if (Model.Asistira)
+                    {    
+                <div class="card shadow border-0 rounded-3 text-center mb-4">
+                    <div class="card-body p-5">
+                        <div class="text-success mb-3 fs-1">✔</div>
+                        <h3 class="card-title text-success mb-3">¡Muchas gracias, @Model.Nombre!</h3>
+                        <p class="lead text-dark">
+                            Hemos registrado tu asistencia. Nos alegra mucho contar contigo para este evento. ¡Nos vemos allí!
+                        </p>
+                        <a href="Index.html" class="btn btn-outline-primary mt-3">Volver al Inicio</a>
+                    </div>
+                </div>
+                    }
+                    else
+                    {
+                <div class="card shadow border-0 rounded-3 text-center">
+                    <div class="card-body p-5">
+                        <div class="text-secondary mb-3 fs-1">✖</div>
+                        <h3 class="card-title text-secondary mb-3">Gracias por responder, @Model.Nombre</h3>
+                        <p class="lead text-dark">
+                            Lamentamos que no puedas asistir en esta ocasión. Esperamos verte en nuestros próximos eventos.
+                        </p>
+                        <a href="Index.html" class="btn btn-outline-primary mt-3">Volver al Inicio</a>
+                    </div>
+                </div>
+                    }
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

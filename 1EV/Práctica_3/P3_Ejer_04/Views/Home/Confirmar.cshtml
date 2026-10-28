@@ -1,0 +1,91 @@
+﻿@model P3_Ejer_04.Models.Alumno
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Asistencia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow border-0 rounded-3">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h4 class="mb-0 text-center">Formulario de Asistencia</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form asp-controller="Home" asp-action="Resultado" method="post" class="needs-validation">
+                            
+                            <!-- Nombre -->
+                            <div class="mb-3">
+                                <label for="Nombre" class="form-label text-secondary fw-semibold">Nombre y Apellidos</label>
+                                <input type="text" id="Nombre" name="Nombre" class="form-control" placeholder="Ej. Carlos Gómez" required>
+                                <div class="invalid-feedback">Por favor introduce tu nombre.</div>
+                            </div>
+
+                            <!-- Curso -->
+                            <div class="mb-3">
+                                <label for="Curso" class="form-label text-secondary fw-semibold">Curso</label>
+                                <input type="text" id="Curso" name="Curso" class="form-control" placeholder="Ej. 2º DAW / 1º DAM" required>
+                                <div class="invalid-feedback">Por favor introduce tu curso.</div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label for="Email" class="form-label text-secondary fw-semibold">Correo Electrónico</label>
+                                <input type="email" id="Email" name="Email" class="form-control" placeholder="ejemplo@alumno.com" required>
+                                <div class="invalid-feedback">Por favor introduce un email válido.</div>
+                            </div>
+
+                            <!-- Confirmación de Asistencia -->
+                            <div class="mb-4">
+                                <label class="form-label text-secondary fw-semibold d-block">¿Asistirás a la charla?</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="Asistira" id="asistiraSi" value="true" required>
+                                    <label class="form-check-label" for="asistiraSi">Sí, asistiré</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="Asistira" id="asistiraNo" value="false" required>
+                                    <label class="form-check-label" for="asistiraNo">No podré asistir</label>
+                                </div>
+                            </div>
+
+                            <!-- Botones -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                                <a href="Index.html" class="btn btn-outline-secondary">Volver</a>
+                                <button type="submit" class="btn btn-primary px-4">Enviar Respuesta</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+          'use strict'
+          const forms = document.querySelectorAll('.needs-validation')
+          Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+              if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+              }
+              form.classList.add('was-validated')
+            }, false)
+          })
+        })()
+    </script>
+
+</body>
+</html>

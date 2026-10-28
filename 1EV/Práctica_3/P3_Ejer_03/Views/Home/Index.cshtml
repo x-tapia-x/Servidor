@@ -1,37 +1,95 @@
-﻿@model P3_Ejer_03.Models.Usuario
+﻿@model P3_Ejer_03.Models.Usuario;
+
 @{
     ViewData["Title"] = "Home Page";
 }
-<form asp-controller="Home" asp-action="AboutMeFrm" method="post" class="needs-validation" novalidate>
-    <div class="mb-3">
-        <label asp-for="Nombre" class="form-label">Nombre</label>
-        <input asp-for="Nombre" class="form-control" placeholder="Ingresa tu nombre" required />
-    </div>
 
-    <label class="form-label d-block">Aficiones:</label>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-body p-4">
+                    <form asp-controller="Home" asp-action="PerfilUsuario" method="post" class="needs-validation">
+                        
+                        <!-- Nombre -->
+                        <div class="mb-3">
+                            <label asp-for="Nombre" class="form-label text-secondary fw-semibold">Nombre</label>
+                            <input asp-for="Nombre" class="form-control" placeholder="Introduce tu nombre" required />
+                            <div class="invalid-feedback">Por favor introduce tu nombre.</div>
+                        </div>
 
-    <div class="form-check form-check-inline">
-        <input class="form-check-input" type="checkbox" name="Aficiones" value="Deportes" id="aficionDeportes">
-        <label class="form-check-label" for="aficionDeportes">Deportes</label>
-    </div>
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label text-secondary fw-semibold">Email</label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="Introduce tu email" required />
+                            <div class="invalid-feedback">Introduce un correo válido.</div>
+                        </div>
 
-    <div class="form-check form-check-inline">
-        <input class="form-check-input" type="checkbox" name="Aficiones" value="Lectura" id="aficionLectura">
-        <label class="form-check-label" for="aficionLectura">Lectura</label>
-    </div>
+                        <!-- Edad -->
+                        <div class="mb-3">
+                            <label asp-for="Edad" class="form-label text-secondary fw-semibold">Edad</label>
+                            <input asp-for="Edad" type="number" class="form-control" placeholder="Introduce tu edad" min="0" required />
+                            <div class="invalid-feedback">Introduce una edad válida.</div>
+                        </div>
 
-    <div class="form-check form-check-inline">
-        <input class="form-check-input" type="checkbox" name="Aficiones" value="Música" id="aficionMusica">
-        <label class="form-check-label" for="aficionMusica">Música</label>
-    </div>
+                        <!-- Sexo -->
+                        <div class="mb-3">
+                            <label class="form-label text-secondary fw-semibold d-inline-block me-3">Sexo</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" asp-for="Sexo" value="Hombre" id="sexoHombre" required />
+                                <label class="form-check-label" for="sexoHombre">Hombre</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" asp-for="Sexo" value="Mujer" id="sexoMujer" required />
+                                <label class="form-check-label" for="sexoMujer">Mujer</label>
+                            </div>
+                        </div>
 
-    <div class="form-check form-check-inline">
-        <input class="form-check-input" type="checkbox" name="Aficiones" value="Viajes" id="aficionViajes">
-        <label class="form-check-label" for="aficionViajes">Viajes</label>
-    </div>
-    <div class="d-grid gap-2 d-md-flex justify-content-md-end pt-2">
-        <button type="submit" class="btn btn-primary px-4">Enviar Formulario</button>
+                        <!-- Temas de interés (Select Dropdown) -->
+                        <div class="mb-3">
+                            <label asp-for="TemaInteres" class="form-label text-secondary fw-semibold">Temas de interés</label>
+                            <select asp-for="TemaInteres" class="form-select" required>
+                                <option value="" selected disabled>Selecciona una opción...</option>
+                                <option value="Programación">Programación</option>
+                                <option value="Diseño Web">Diseño Web</option>
+                                <option value="Bases de Datos">Bases de Datos</option>
+                                <option value="Inteligencia Artificial">Inteligencia Artificial</option>
+                            </select>
+                        </div>
+
+                        <!-- Aficiones (Checkboxes) -->
+                        <div class="mb-4">
+                            <label class="form-label text-secondary fw-semibold d-inline-block me-3">Aficiones</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="Aficiones" value="Lectura" id="aficionLectura" />
+                                <label class="form-check-label" for="aficionLectura">Lectura</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="Aficiones" value="Viajar" id="aficionViajar" />
+                                <label class="form-check-label" for="aficionViajar">Viajar</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="Aficiones" value="Deporte" id="aficionDeporte" />
+                                <label class="form-check-label" for="aficionDeporte">Deporte</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="Aficiones" value="Cine" id="aficionCine" />
+                                <label class="form-check-label" for="aficionCine">Cine</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="Aficiones" value="Música" id="aficionMusica" />
+                                <label class="form-check-label" for="aficionMusica">Música</label>
+                            </div>
+                        </div>
+
+                        <!-- Botón Enviar -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary px-4 fw-semibold">Enviar Formulario</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
-
-</form>

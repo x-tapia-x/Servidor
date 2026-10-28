@@ -11,10 +11,9 @@ namespace P3_Ejer_03.Controllers
             return View();
         }
 
-        public IActionResult Aficion(Usuario u)
+        public IActionResult PerfilUsuario(Usuario u)
         {
-
-            return View(u);
+            return View("PerfilUsuario",u);
         }
 
         public IActionResult Privacy()
