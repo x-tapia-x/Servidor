@@ -1,0 +1,87 @@
+﻿@{
+    ViewData["Title"] = "Nuevo alumno";
+}
+
+<section class="welcome-row">
+    <div>
+        <div class="eyebrow">DIRECTORIO ACADÉMICO / ALTA</div>
+        <h1>Nuevo alumno<span class="heading-dot">.</span></h1>
+        <p class="page-description">
+            Añade un nuevo perfil al directorio de tu clase.
+        </p>
+    </div>
+
+    <a href="/Home/Index" class="btn btn-secondary">
+        ← Volver al listado
+    </a>
+</section>
+
+<section class="form-card">
+    <div class="form-card-heading">
+        <div class="form-heading-icon">＋</div>
+        <div>
+            <h2>Información personal</h2>
+            <p>Completa los datos para registrar al alumno.</p>
+        </div>
+        <span class="required-note">* Campos obligatorios</span>
+    </div>
+
+    <form action="/Home/Crear" method="post">
+        <div class="form-grid">
+            <div class="field">
+                <label for="dni">DNI <span>*</span></label>
+                <input type="text" id="dni" name="dni"
+                       placeholder="12345678A" required>
+                <small>Documento de identidad del alumno.</small>
+            </div>
+
+            <div class="field">
+                <label for="curso">Curso <span>*</span></label>
+                <select id="curso" name="curso" required>
+                    <option value="">Selecciona un curso</option>
+                    <option value="DAW">DAW · Desarrollo Web</option>
+                    <option value="DAM">DAM · Multiplataforma</option>
+                    <option value="ASIR">ASIR · Sistemas</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="nombre">Nombre <span>*</span></label>
+                <input type="text" id="nombre" name="nombre"
+                       placeholder="Ej. María" required>
+            </div>
+
+            <div class="field">
+                <label for="apellidos">Apellidos <span>*</span></label>
+                <input type="text" id="apellidos" name="apellidos"
+                       placeholder="Ej. García López" required>
+            </div>
+
+            <div class="field">
+                <label for="telefono">Teléfono <span>*</span></label>
+                <input type="tel" id="telefono" name="telefono"
+                       placeholder="600 123 456" required>
+            </div>
+
+            <div class="field">
+                <label for="edad">Edad <span>*</span></label>
+                <input type="number" id="edad" name="edad"
+                       min="1" max="120" placeholder="Ej. 20" required>
+            </div>
+        </div>
+
+        <div class="form-notice">
+            <span>ⓘ</span>
+            Revisa que la información sea correcta antes de guardar.
+        </div>
+
+        <div class="form-actions">
+            <a href="/Home/Index" class="btn btn-secondary">
+                Cancelar
+            </a>
+            <button type="submit" class="btn btn-primary">
+                <span>＋</span> Registrar alumno
+            </button>
+        </div>
+    </form>
+</section>

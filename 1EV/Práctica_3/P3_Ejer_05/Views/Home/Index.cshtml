@@ -1,0 +1,224 @@
+﻿@Model List<P3_Ejer_05.Models.Models.Alumno>
+@{
+    ViewData["Title"] = "Alumnos";
+}
+
+<!-- INTRODUCCIÓN -->
+<section class="welcome-row">
+    <div>
+        <div class="eyebrow">GESTIÓN ACADÉMICA</div>
+        <h1>Alumnos <span class="heading-dot">.</span></h1>
+        <p class="page-description">
+            Todo tu alumnado, organizado en un solo lugar.
+        </p>
+    </div>
+
+    <a asp-controller="Home" asp-action="Crear" class="btn btn-primary">
+        <span class="plus-icon">＋</span>
+        Añadir alumno
+    </a>
+</section>
+
+<!-- ESTADÍSTICAS -->
+<section class="stats-grid">
+
+    <article class="stat-card">
+        <div class="stat-top">
+            <span class="stat-label">Total de alumnos</span>
+            <span class="stat-icon icon-indigo">♙</span>
+        </div>
+        <div class="stat-value">04</div>
+        <div class="stat-footer">
+            <span class="stat-dot dot-indigo"></span>
+            Alumnos registrados
+        </div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-top">
+            <span class="stat-label">Cursos activos</span>
+            <span class="stat-icon icon-cyan">▤</span>
+        </div>
+        <div class="stat-value">03</div>
+        <div class="stat-footer">DAW · DAM · ASIR</div>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-top">
+            <span class="stat-label">Edad media</span>
+            <span class="stat-icon icon-orange">◷</span>
+        </div>
+        <div class="stat-value">20,5 <small>años</small></div>
+        <div class="stat-footer">Media de la clase</div>
+    </article>
+
+    <article class="stat-card stat-highlight">
+        <div class="stat-top">
+            <span class="stat-label">Estado del registro</span>
+            <span class="stat-icon icon-green">✓</span>
+        </div>
+        <div class="stat-value">Activo</div>
+        <div class="stat-footer">
+            <span class="stat-dot dot-green"></span>
+            Gestión disponible
+        </div>
+    </article>
+
+</section>
+
+<!-- DIRECTORIO DE ALUMNOS -->
+<section class="table-card">
+
+    <div class="table-heading">
+        <div>
+            <h2>Directorio de alumnos</h2>
+            <p>Consulta y administra los datos de tu alumnado.</p>
+        </div>
+
+        <div class="table-total">
+            <span class="total-dot"></span>
+            4 registros
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="student-table">
+            <thead>
+                <tr>
+                    <th>ALUMNO</th>
+                    <th>DNI</th>
+                    <th>CURSO</th>
+                    <th>TELÉFONO</th>
+                    <th>EDAD</th>
+                    <th class="th-actions">ACCIONES</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="student-info">
+                            <div class="avatar avatar-blue">PP</div>
+                            <div>
+                                <strong>@Model.Nombre</strong>
+                                <span>Alumno #001</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="muted-cell">12345678A</td>
+                    <td><span class="course course-blue">DAW</span></td>
+                    <td>111 111 111</td>
+                    <td>20 años</td>
+                    <td>
+                        <div class="actions">
+                            <a asp-controller="Home" asp-action="Ver" asp-route-id="1"
+                               class="action-btn" title="Ver alumno"
+                               aria-label="Ver alumno">↗</a>
+                            <a asp-controller="Home" asp-action="Editar" asp-route-id="1"
+                               class="action-btn" title="Editar alumno"
+                               aria-label="Editar alumno">✎</a>
+                            <a asp-controller="Home" asp-action="Borrar" asp-route-id="1"
+                               class="action-btn action-delete" title="Borrar alumno"
+                               aria-label="Borrar alumno">×</a>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="student-info">
+                            <div class="avatar avatar-pink">AS</div>
+                            <div>
+                                <strong>Ana Sanz López</strong>
+                                <span>Alumno #002</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="muted-cell">23456789B</td>
+                    <td><span class="course course-pink">DAM</span></td>
+                    <td>222 222 222</td>
+                    <td>21 años</td>
+                    <td>
+                        <div class="actions">
+                            <a asp-controller="Home" asp-action="Ver" asp-route-id="2"
+                               class="action-btn" title="Ver alumno"
+                               aria-label="Ver alumno">↗</a>
+                            <a asp-controller="Home" asp-action="Editar" asp-route-id="2"
+                               class="action-btn" title="Editar alumno"
+                               aria-label="Editar alumno">✎</a>
+                            <a asp-controller="Home" asp-action="Borrar" asp-route-id="2"
+                               class="action-btn action-delete" title="Borrar alumno"
+                               aria-label="Borrar alumno">×</a>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="student-info">
+                            <div class="avatar avatar-green">LM</div>
+                            <div>
+                                <strong>Luis López Martín</strong>
+                                <span>Alumno #003</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="muted-cell">34567890C</td>
+                    <td><span class="course course-green">ASIR</span></td>
+                    <td>333 333 333</td>
+                    <td>22 años</td>
+                    <td>
+                        <div class="actions">
+                            <a asp-controller="Home" asp-action="Ver" asp-route-id="3"
+                               class="action-btn" title="Ver alumno"
+                               aria-label="Ver alumno">↗</a>
+                            <a asp-controller="Home" asp-action="Editar" asp-route-id="3"
+                               class="action-btn" title="Editar alumno"
+                               aria-label="Editar alumno">✎</a>
+                            <a asp-controller="Home" asp-action="Borrar" asp-route-id="3"
+                               class="action-btn action-delete" title="Borrar alumno"
+                               aria-label="Borrar alumno">×</a>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <div class="student-info">
+                            <div class="avatar avatar-orange">SC</div>
+                            <div>
+                                <strong>Sofía Crespo Ruiz</strong>
+                                <span>Alumno #004</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="muted-cell">45678901D</td>
+                    <td><span class="course course-blue">DAW</span></td>
+                    <td>444 444 444</td>
+                    <td>19 años</td>
+                    <td>
+                        <div class="actions">
+                            <a asp-controller="Home" asp-action="Ver" asp-route-id="4"
+                               class="action-btn" title="Ver alumno"
+                               aria-label="Ver alumno">↗</a>
+                            <a asp-controller="Home" asp-action="Editar" asp-route-id="4"
+                               class="action-btn" title="Editar alumno"
+                               aria-label="Editar alumno">✎</a>
+                            <a asp-controller="Home" asp-action="Borrar" asp-route-id="4"
+                               class="action-btn action-delete" title="Borrar alumno"
+                               aria-label="Borrar alumno">×</a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-footer">
+        <span>
+            Mostrando <strong>4</strong> de <strong>4</strong> alumnos
+        </span>
+        <span class="footer-note">ClassFlow · Gestión de alumnado</span>
+    </div>
+
+</section>

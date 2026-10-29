@@ -1,0 +1,79 @@
+﻿@{
+    ViewData["Title"] = "Editar alumno";
+}
+
+<section class="welcome-row">
+    <div>
+        <div class="eyebrow">DIRECTORIO ACADÉMICO / EDICIÓN</div>
+        <h1>Editar alumno<span class="heading-dot">.</span></h1>
+        <p class="page-description">
+            Actualiza los datos de contacto del alumno seleccionado.
+        </p>
+    </div>
+
+    <a href="/Home/Index" class="btn btn-secondary">
+        ← Volver al listado
+    </a>
+</section>
+
+<section class="edit-profile-card">
+    <div class="edit-profile-banner"></div>
+
+    <div class="edit-profile-body">
+        <div class="edit-profile-identity">
+            <div class="avatar avatar-blue profile-avatar-large">PP</div>
+
+            <div>
+                <span class="profile-tag">PERFIL DEL ALUMNO</span>
+                <h2>Pepe Pérez García</h2>
+                <p>Alumno #001 · DNI 12345678A</p>
+            </div>
+
+            <span class="readonly-badge">✦ Datos protegidos</span>
+        </div>
+
+        <div class="edit-divider"></div>
+
+        <form action="/Home/Editar/1" method="post">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre"
+                           value="Pepe" readonly>
+                    <small>Este dato no se puede modificar.</small>
+                </div>
+
+                <div class="field">
+                    <label for="apellidos">Apellidos</label>
+                    <input type="text" id="apellidos" name="apellidos"
+                           value="Pérez García" readonly>
+                    <small>Este dato no se puede modificar.</small>
+                </div>
+
+                <div class="field field-full">
+                    <label for="telefono">
+                        Teléfono <span>*</span>
+                        <span class="editable-label">EDITABLE</span>
+                    </label>
+                    <input type="tel" id="telefono" name="telefono"
+                           value="111111111" required>
+                    <small>Introduce el nuevo número de contacto.</small>
+                </div>
+            </div>
+
+            <div class="form-notice">
+                <span>ⓘ</span>
+                Solo se guardará el cambio del número de teléfono.
+            </div>
+
+            <div class="form-actions">
+                <a href="/Home/Index" class="btn btn-secondary">
+                    Cancelar
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    ✓ Guardar cambios
+                </button>
+            </div>
+        </form>
+    </div>
+</section>

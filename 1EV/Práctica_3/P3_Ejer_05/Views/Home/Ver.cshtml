@@ -1,0 +1,118 @@
+﻿@{
+    ViewData["Title"] = "Perfil del alumno";
+}
+
+<section class="welcome-row">
+    <div>
+        <div class="eyebrow">DIRECTORIO ACADÉMICO / PERFIL</div>
+        <h1>Perfil del alumno<span class="heading-dot">.</span></h1>
+        <p class="page-description">
+            Consulta toda la información del alumno registrado.
+        </p>
+    </div>
+
+    <a href="/Home/Index" class="btn btn-secondary">
+        ← Volver al listado
+    </a>
+</section>
+
+<section class="student-profile-card">
+    <div class="student-profile-cover">
+        <div class="cover-decoration cover-decoration-one"></div>
+        <div class="cover-decoration cover-decoration-two"></div>
+        <span class="cover-label">CLASSFLOW / STUDENT PROFILE</span>
+    </div>
+
+    <div class="student-profile-main">
+        <div class="student-profile-heading">
+            <div class="avatar avatar-blue profile-avatar-xl">PP</div>
+
+            <div class="student-profile-name">
+                <span class="profile-tag">ALUMNO #001</span>
+                <h2>Pepe Pérez García</h2>
+                <p>12345678A</p>
+            </div>
+
+            <span class="profile-status">
+                <span class="status-dot"></span>
+                Registrado
+            </span>
+        </div>
+
+        <div class="profile-course-banner">
+            <div class="course-banner-icon">▤</div>
+            <div>
+                <span>CURSO ACADÉMICO</span>
+                <strong>Desarrollo de Aplicaciones Web</strong>
+            </div>
+            <span class="course course-blue">DAW</span>
+        </div>
+
+        <div class="profile-section-title">
+            <div>
+                <h3>Información personal</h3>
+                <p>Datos registrados en el directorio.</p>
+            </div>
+            <span class="profile-lock">◈ Solo lectura</span>
+        </div>
+
+        <div class="profile-details-grid">
+            <div class="profile-detail">
+                <span class="detail-icon detail-indigo">♙</span>
+                <div>
+                    <span class="detail-label">NOMBRE</span>
+                    <strong>Pepe</strong>
+                </div>
+            </div>
+
+            <div class="profile-detail">
+                <span class="detail-icon detail-pink">Aa</span>
+                <div>
+                    <span class="detail-label">APELLIDOS</span>
+                    <strong>Pérez García</strong>
+                </div>
+            </div>
+
+            <div class="profile-detail">
+                <span class="detail-icon detail-cyan">▤</span>
+                <div>
+                    <span class="detail-label">DNI</span>
+                    <strong>12345678A</strong>
+                </div>
+            </div>
+
+            <div class="profile-detail">
+                <span class="detail-icon detail-green">☎</span>
+                <div>
+                    <span class="detail-label">TELÉFONO</span>
+                    <strong>111 111 111</strong>
+                </div>
+            </div>
+
+            <div class="profile-detail">
+                <span class="detail-icon detail-orange">◷</span>
+                <div>
+                    <span class="detail-label">EDAD</span>
+                    <strong>20 años</strong>
+                </div>
+            </div>
+
+            <div class="profile-detail">
+                <span class="detail-icon detail-indigo">▣</span>
+                <div>
+                    <span class="detail-label">CURSO</span>
+                    <strong>DAW</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-bottom-actions">
+            <a href="/Home/Index" class="btn btn-secondary">
+                Volver al directorio
+            </a>
+            <a href="/Home/Editar/1" class="btn btn-primary">
+                ✎ Editar teléfono
+            </a>
+        </div>
+    </div>
+</section>
