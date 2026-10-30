@@ -1,7 +1,14 @@
+using P3_Ejer_05.Servicios;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// ****** AÑADIDO POR MI
+builder.Services.AddSingleton<RepositorioAlumnos>();
+
+// ****** FIN AÑADIDO POR MI
 
 var app = builder.Build();
 

@@ -1,4 +1,4 @@
-﻿using P3_Ejer_05.Models
+﻿using P3_Ejer_05.Models;
 
 namespace P3_Ejer_05.Servicios
 {
@@ -20,7 +20,7 @@ namespace P3_Ejer_05.Servicios
                 new Alumno() { Dni = "89012345H", Nombre = "Sara Aelyn", Apellidos = "Garay Bocanegra", Telefono = "677888999", Curso = "DAW202713", Edad = "20" },
                 new Alumno() { Dni = "90123456I", Nombre = "Carlos Alejandro", Apellidos = "Montaño Guzman", Telefono = "688999000", Curso = "DAW202721", Edad = "22" },
                 new Alumno() { Dni = "01234567J", Nombre = "Aarón", Apellidos = "Morales Gómez", Telefono = "699000111", Curso = "DAW202732", Edad = "19" }
-            }
+            };
         }
 
         public List<Alumno> GetAlumnos()
@@ -28,3 +28,4 @@ namespace P3_Ejer_05.Servicios
             return alumnos;
         }
     }
+}

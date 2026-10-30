@@ -1,21 +1,22 @@
 using Microsoft.AspNetCore.Mvc;
 using P3_Ejer_05.Models;
+using P3_Ejer_05.Servicios;
 using System.Diagnostics;
 
 namespace P3_Ejer_05.Controllers
 {
     public class HomeController : Controller
     {
-        private RepositorioUsuarios miRepo;
+        private RepositorioAlumnos miRepo;
 
-        public HomeController(RepositorioUsuarios repo)
+        public HomeController(RepositorioAlumnos repo)
         {
             miRepo = repo;
         }
 
         public IActionResult Index()
         {
-            return View(miRepo.GetUsuarios());
+            return View(miRepo.GetAlumnos());
         }
 
         public IActionResult Crear()
