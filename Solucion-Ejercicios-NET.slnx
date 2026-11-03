@@ -3,6 +3,7 @@
     <Project Path="1EV/MiPortafolio2/MiPortafolio2.csproj" Id="4aa06314-a440-4bc3-a19c-08e71360e42a" />
     <Project Path="1EV/Practica2_1_1/Practica2_1_1.csproj" Id="ee4f9831-ed93-4362-b740-3596de1969ac" />
     <Project Path="GestorDeTareasPersonales/GestorDeTareasPersonales.csproj" Id="d6e1d543-1c78-4f70-9ffc-22c94398f037" />
+    <Project Path="LogiTrack/LogiTrack.csproj" Id="dd29dc27-bd87-4425-a980-cf61292b481b" />
     <Project Path="Portafolio/Portafolio.csproj" Id="8eb964cc-6ca5-4b2c-b313-9f59e9664c03" />
   </Folder>
   <Folder Name="/1EV/Ejemplos/">

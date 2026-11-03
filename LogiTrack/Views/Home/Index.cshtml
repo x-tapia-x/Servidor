@@ -1,0 +1,48 @@
+﻿@model LogiTrack.Models.TodoViewModel;
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>Clientes</h1>
+@if(Model.Clientes!=null && Model.Clientes.Count > 0)
+{
+    <ul>
+        @foreach (var cliente in Model.Clientes)
+        {
+            <li>@cliente.Id - @cliente.Nombre - @cliente.Email</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No hay clientes disponibles.</p>
+}
+<h1>Ubicaciones</h1>
+@if(Model.Ubicaciones!=null && Model.Ubicaciones.Count > 0)
+{
+    <ul>
+        @foreach (var ubicacion in Model.Ubicaciones)
+        {
+            <li>@ubicacion.DireccionCalle - @ubicacion.Ciudad</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No hay ubicaciones disponibles.</p>
+}
+<h1>Envios</h1>
+@if(Model.Envios!=null && Model.Envios.Count > 0)
+{
+    <ul>
+        @foreach (var envio in Model.Envios)
+        {
+            <li>@envio.Id - @envio.Remitente - @envio.Destinatario - @envio.FechaCreacion</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No hay envios disponibles.</p>
+}
