@@ -18,6 +18,12 @@
     <Project Path="1EV/Ejemplos/EjemploWeb4_ServiciosInterfacesCompleto/EjemploWeb4_ServiciosInterfacesCompleto.csproj" />
     <Project Path="EjemploWeb5_Formularios_1/EjemploWeb5_Formularios_1.csproj" Id="913c8f0d-70fa-4d57-9a46-ed225c32a5d9" />
   </Folder>
+  <Folder Name="/1EV/Ejemplos/Ejemplos_Profe/">
+    <Project Path="1EV/Ejemplos/Ejemplos_Profe/EjemploControlesHTML_CheckBox/EjemploControlesHTML_CheckBox.csproj" />
+    <Project Path="1EV/Ejemplos/Ejemplos_Profe/EjemploControlesHTML_Select/EjemploControlesHTML_Select.csproj" />
+    <Project Path="1EV/Ejemplos/Ejemplos_Profe/EjemploFormularioValidaciones_2/EjemploFormularioValidaciones_2.csproj" />
+    <Project Path="1EV/Ejemplos/Ejemplos_Profe/EjemploFormularioValidaciones_3/EjemploFormularioValidaciones_3.csproj" />
+  </Folder>
   <Folder Name="/1EV/Práctica_3/">
     <Project Path="1EV/Práctica_3/P3_Ejer_02/P3_Ejer_02.csproj" />
     <Project Path="1EV/Práctica_3/P3_Ejer_03/P3_Ejer_03.csproj" />
