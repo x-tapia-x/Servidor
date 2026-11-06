@@ -1,0 +1,14 @@
+﻿@model Ejemplo_Servicios.Models.Usuario
+
+<form asp-controller="Home" asp-action="Editar" method="post">
+    <label for="Nickname" class="form-label mb-2">Tu nick</label>
+    <input type="text" class="form-control" asp-for="Nickname" >
+    <label for="Nombre" class="form-label mb-2">Tu nombre</label>
+    <input readonly type="text" class="form-control" asp-for="Name">
+    <label for="Email" class="form-label mb-2">Email address</label>
+    <input readonly type="email" class="form-control" asp-for="Email" placeholder="name@example.com">
+    
+
+    <br />
+    <input type="submit" value="Aceptar" class="btn btn-primary">
+</form>

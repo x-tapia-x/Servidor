@@ -8,7 +8,6 @@
   </Folder>
   <Folder Name="/1EV/Ejemplos/">
     <Project Path="1EV/Ejemplos/checkradios/checkradios.csproj" />
-    <Project Path="1EV/Ejemplos/EjemFormulario/EjemFormulario.csproj" />
     <Project Path="1EV/Ejemplos/EjemploServiciosTipo/EjemploServiciosTipo.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb1/EjemploWeb1.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb2/EjemploWeb2.csproj" />
@@ -20,11 +19,11 @@
     <Project Path="EjemploWeb5_Formularios_1/EjemploWeb5_Formularios_1.csproj" Id="913c8f0d-70fa-4d57-9a46-ed225c32a5d9" />
   </Folder>
   <Folder Name="/1EV/Ejemplos/Ejemplos_Profe/">
-    <Project Path="1EV/Ejemplos/Ejemplos_Profe/EjemFormulario/EjemFormulario.csproj" />
     <Project Path="1EV/Ejemplos/Ejemplos_Profe/EjemploControlesHTML_CheckBox/EjemploControlesHTML_CheckBox.csproj" />
     <Project Path="1EV/Ejemplos/Ejemplos_Profe/EjemploControlesHTML_Select/EjemploControlesHTML_Select.csproj" />
     <Project Path="1EV/Ejemplos/Ejemplos_Profe/EjemploFormularioValidaciones_2/EjemploFormularioValidaciones_2.csproj" />
     <Project Path="1EV/Ejemplos/Ejemplos_Profe/EjemploFormularioValidaciones_3/EjemploFormularioValidaciones_3.csproj" />
+    <Project Path="1EV/Ejemplos/Ejemplos_Profe/Ejemplo_ServiciosInterfacesCompletoValidaciones/Ejemplo_Servicios.csproj" />
   </Folder>
   <Folder Name="/1EV/Práctica_3/">
     <Project Path="1EV/Práctica_3/P3_Ejer_02/P3_Ejer_02.csproj" />

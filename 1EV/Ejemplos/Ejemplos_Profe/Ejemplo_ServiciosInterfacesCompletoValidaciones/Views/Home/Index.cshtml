@@ -1,0 +1,39 @@
+﻿
+@model List<Ejemplo_Servicios.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>Listado de Usuarios</h1>
+<br>
+<h2><a asp-controller="Home" asp-action="AddUsuario"  >Regístrate</a></h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nickname</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int i = 1;
+        }
+        @foreach (var usuario in Model)
+        {
+            <tr>
+                <td>@i</td>
+                <td>@usuario.Nickname</td>
+                <td>@usuario.Name</td>
+                <td>@usuario.Email</td>
+                <td><a  asp-action="Editar" asp-route-id="@i">Editar</a></td>
+                <td><a>Eliminar</a></td>
+            </tr>
+            i++;
+        }
+        
+    </tbody>
+</table>
