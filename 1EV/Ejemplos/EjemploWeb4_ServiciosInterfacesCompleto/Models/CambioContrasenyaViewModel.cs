@@ -1,4 +1,4 @@
-﻿namespace EjemploWeb4_ServiciosInterfacesCompleto.Models
+﻿namespace EjemploWeb4_ServiciosValidaciones.Models
 {
     public class CambioContrasenyaViewModel
     {

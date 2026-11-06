@@ -1,10 +1,10 @@
-using EjemploWeb4_ServiciosInterfaces.Interfaces;
-using EjemploWeb4_ServiciosInterfaces.Models;
-using EjemploWeb4_ServiciosInterfaces.Servicios;
+using EjemploWeb4_ServiciosValidaciones.Interfaces;
+using EjemploWeb4_ServiciosValidaciones.Models;
+using EjemploWeb4_ServiciosValidaciones.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace EjemploWeb4_ServiciosInterfaces.Controllers
+namespace EjemploWeb4_ServiciosValidaciones.Controllers
 {
     public class HomeController : Controller
     {

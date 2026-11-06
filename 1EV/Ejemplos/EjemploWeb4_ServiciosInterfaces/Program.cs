@@ -1,5 +1,5 @@
-using EjemploWeb4_ServiciosInterfaces.Servicios;
-using EjemploWeb4_ServiciosInterfaces.Interfaces;
+using EjemploWeb4_ServiciosValidaciones.Servicios;
+using EjemploWeb4_ServiciosValidaciones.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 

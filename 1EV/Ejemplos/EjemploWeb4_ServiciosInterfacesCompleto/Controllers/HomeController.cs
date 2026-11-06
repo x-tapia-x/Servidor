@@ -1,11 +1,11 @@
-using EjemploWeb4_ServiciosInterfaces.Interfaces;
-using EjemploWeb4_ServiciosInterfaces.Models;
-using EjemploWeb4_ServiciosInterfaces.Servicios;
-using EjemploWeb4_ServiciosInterfacesCompleto.Models;
+using EjemploWeb4_ServiciosValidaciones.Interfaces;
+using EjemploWeb4_ServiciosValidaciones.Models;
+using EjemploWeb4_ServiciosValidaciones.Servicios;
+using EjemploWeb4_ServiciosValidaciones.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace EjemploWeb4_ServiciosInterfaces.Controllers
+namespace EjemploWeb4_ServiciosValidaciones.Controllers
 {
     public class HomeController : Controller
     {
@@ -102,6 +102,7 @@ namespace EjemploWeb4_ServiciosInterfaces.Controllers
             if (u== null)
             {
                 return NotFound();
+                // no va pasar porque está basandose en el email que ya existe, pero por si acaso
             }
             if (modelPassword.OldPassword != u.Password)
             {

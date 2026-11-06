@@ -1,6 +1,6 @@
-﻿using EjemploWeb4_ServiciosInterfaces.Models;
+﻿using EjemploWeb4_ServiciosValidaciones.Models;
 
-namespace EjemploWeb4_ServiciosInterfaces.Interfaces
+namespace EjemploWeb4_ServiciosValidaciones.Interfaces
 {
     public interface IRepositorioUsu
     {
