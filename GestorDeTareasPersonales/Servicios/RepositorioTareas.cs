@@ -1,6 +1,6 @@
-﻿using GestorDeTareasPersonales.Models;
+﻿using GestorDeTareasPersonales_PorAtributos.Models;
 
-namespace GestorDeTareasPersonales.Servicios
+namespace GestorDeTareasPersonales_PorAtributos.Servicios
 {
     public class RepositorioTareas
     {

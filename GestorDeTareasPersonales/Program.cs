@@ -1,5 +1,5 @@
-using GestorDeTareasPersonales.Models;
-using GestorDeTareasPersonales.Servicios;
+using GestorDeTareasPersonales_PorAtributos.Models;
+using GestorDeTareasPersonales_PorAtributos.Servicios;
 
 var builder = WebApplication.CreateBuilder(args);
 

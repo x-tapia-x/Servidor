@@ -1,4 +1,4 @@
-﻿namespace GestorDeTareasPersonales.Models
+﻿namespace GestorDeTareasPersonales_PorAtributos.Models
 {
     public class Tarea
     {

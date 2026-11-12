@@ -1,9 +1,9 @@
-using GestorDeTareasPersonales.Models;
-using GestorDeTareasPersonales.Servicios;
+using GestorDeTareasPersonales_PorAtributos.Models;
+using GestorDeTareasPersonales_PorAtributos.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace GestorDeTareasPersonales.Controllers
+namespace GestorDeTareasPersonales_PorAtributos.Controllers
 {
     public class HomeController : Controller
     {
