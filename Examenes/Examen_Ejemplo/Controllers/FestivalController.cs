@@ -1,0 +1,102 @@
+﻿using Examen_Ejemplo.Interfaces;
+using Examen_Ejemplo.Models;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Examen_Ejemplo.Controllers
+{
+    public class FestivalController : Controller
+    {
+        private readonly IFestivalService _festivalService;
+
+        // Inyección de dependencias por constructor
+        public FestivalController(IFestivalService festivalService)
+        {
+            _festivalService = festivalService;
+        }
+
+        // GET: FestivalController
+        public ActionResult Index()
+        {
+            List<EventoViewModel> catalogo = _festivalService.ObtenerCatalogo();
+
+            for (int i = 0; i < catalogo.Count; i++) {
+                EventoViewModel e = catalogo[i];
+                int disponibles = _festivalService.getEntradasDisponibles(e);
+                e.totalEntradasDisponibles = disponibles;
+                e.disponible = disponibles > 0;
+            }
+            
+            return View(catalogo);
+        }
+
+        // GET: FestivalController/Details/5
+        public ActionResult Details(int id)
+        {
+            return View();
+        }
+
+        // GET: FestivalController/Create
+        public ActionResult Create()
+        {
+            return View();
+        }
+
+        // POST: FestivalController/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Create(IFormCollection collection)
+        {
+            try
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
+        }
+
+        // GET: FestivalController/Edit/5
+        public ActionResult Edit(int id)
+        {
+            return View();
+        }
+
+        // POST: FestivalController/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(int id, IFormCollection collection)
+        {
+            try
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
+        }
+
+        // GET: FestivalController/Delete/5
+        public ActionResult Delete(int id)
+        {
+            return View();
+        }
+
+        // POST: FestivalController/Delete/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Delete(int id, IFormCollection collection)
+        {
+            try
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            catch
+            {
+                return View();
+            }
+        }
+    }
+}
