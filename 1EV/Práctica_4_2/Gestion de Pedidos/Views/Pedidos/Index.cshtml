@@ -1,0 +1,124 @@
+﻿@model List<Gestion_de_Pedidos.Models.Pedido>
+
+
+@{
+    ViewData["Title"] = "Pedidos";
+}
+
+<style>
+    body {
+        background-color: #f5f5f4;
+        color: #1c1917;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .mono {
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .ticket-card {
+        background: #ffffff;
+        border: 1px solid #e7e5e4;
+        border-radius: 16px;
+        max-width: 960px;
+        margin: 0 auto;
+    }
+
+    .ticket-divider {
+        border-top: 2px dashed #e7e5e4;
+        margin: 1.75rem 0;
+    }
+
+    .form-label-ticket {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #57534e;
+    }
+
+    .btn-ticket {
+        background-color: #1c1917;
+        color: #fafaf9;
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.65rem 1.4rem;
+        border: 1px solid #1c1917;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .btn-ticket:hover {
+        background-color: #ea580c;
+        border-color: #ea580c;
+        color: #ffffff;
+    }
+
+    .btn-ticket-outline {
+        background-color: #fafaf9;
+        color: #1c1917;
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.65rem 1.4rem;
+        border: 1px solid #d6d3d1;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .btn-ticket-outline:hover {
+        border-color: #1c1917;
+        color: #1c1917;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="ticket-card p-4 p-md-5 shadow-sm">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <span class="mono small text-muted">SISTEMA DE GESTIÓN // PEDIDOS</span>
+                <h1 class="h2 fw-bold mb-1" style="letter-spacing: -0.02em;">Pedidos</h1>
+                <p class="text-muted mb-0">Listado completo de operaciones registradas.</p>
+            </div>
+
+            <div class="px-3 py-2 rounded-3" style="background-color: #fafaf9; border: 1px solid #e7e5e4;">
+                <span class="form-label-ticket d-block">Total Ventas</span>
+                <span class="mono fw-bold fs-4">@ViewBag.ventas.ToString("C2")</span>
+            </div>
+        </div>
+
+        <div class="ticket-divider"></div>
+
+        <div class="table-responsive">
+            <table class="table table-striped align-middle mb-0">
+                <thead>
+                    <tr class="form-label-ticket">
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Producto</th>
+                        <th>Cant.</th>
+                        <th>Precio Unit.</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var i = 0; i < Model.Count; i++)
+                    {
+                        <tr>
+                            <td class="mono">@Model[i].Id</td>
+                            <td class="fw-medium">@Model[i].Cliente</td>
+                            <td>@Model[i].Producto</td>
+                            <td class="mono">@Model[i].Cantidad</td>
+                            <td class="mono">@Model[i].PrecioUnitario.ToString("C2")</td>
+                            <td class="mono small text-muted">@Model[i].FechaPedido.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
+            <a asp-controller="Pedidos" asp-action="PedidosCliente" class="btn btn-ticket-outline">Buscar por Cliente</a>
+            <a asp-controller="Pedidos" asp-action="InsertarPedido" class="btn btn-ticket">+ Nuevo Pedido</a>
+        </div>
+    </div>
+</div>

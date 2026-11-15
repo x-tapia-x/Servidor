@@ -37,6 +37,9 @@
     <Project Path="1EV/Práctica_3/P3_Ejer_04/P3_Ejer_04.csproj" Id="328dc17e-6885-4169-9476-79b9a0c4f6c6" />
     <Project Path="1EV/Práctica_3/P3_Ejer_05/P3_Ejer_05.csproj" />
   </Folder>
+  <Folder Name="/1EV/Práctica_4_2/">
+    <Project Path="1EV/Práctica_4_2/Gestion de Pedidos/Gestion de Pedidos.csproj" Id="7a140360-6fb4-4083-92c1-09ff7a8b772a" />
+  </Folder>
   <Folder Name="/ANTES/" />
   <Folder Name="/ANTES/Ejemplos/">
     <Project Path="Ejemplos/EjemploColecciones/EjemploColecciones.csproj" Id="d693281e-e37c-43ad-ac64-bfcb35945b51" />
