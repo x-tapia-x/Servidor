@@ -1,4 +1,5 @@
-﻿using Examen_Ejemplo.Interfaces;
+﻿using Examen_Ejemplo.Excepciones;
+using Examen_Ejemplo.Interfaces;
 using Examen_Ejemplo.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -29,6 +30,57 @@ namespace Examen_Ejemplo.Controllers
             
             return View(catalogo);
         }
+
+        [HttpGet]
+        public ActionResult Comprar(int Id)
+        {
+            EventoViewModel evento = _festivalService.ObtenerCatalogo().FirstOrDefault(e => e.Id == Id);
+            if (evento == null) return NotFound();
+
+            ViewBag.Evento = evento;
+            ViewBag.Precios = _festivalService.precios;
+
+            // Pasamos un Cliente vacío con el eventoId ya asignado
+            Entrada entrada = new Entrada { IdEvento = Id };
+            return View(entrada);
+        }
+
+        [HttpPost]
+        public ActionResult Comprar(Entrada Entrada)
+        {
+            if (Entrada != null && ModelState.IsValid)
+            {
+                try
+                {
+                    if (_festivalService.AgregarAsistente(Entrada))
+                    {
+                        return RedirectToAction("Index");
+                    }
+                }
+                catch (CompraEntradaException ex)
+                {
+                    ModelState.AddModelError("", ex.Message);
+                }
+            }
+
+            ViewBag.Evento = _festivalService.ObtenerCatalogo().FirstOrDefault(e => e.Id == Entrada?.IdEvento);
+            ViewBag.Precios = _festivalService.precios;
+            return View(Entrada);
+        }
+
+        [HttpGet]
+        public ActionResult VerEntrada()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult VerEntrada(string DNI)
+        {
+            List<EntradaViewModel> entradas = _festivalService.ObtenerEntradasPorDNI(DNI);
+            return View(entradas);
+        }
+
 
         // GET: FestivalController/Details/5
         public ActionResult Details(int id)

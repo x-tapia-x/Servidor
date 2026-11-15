@@ -28,7 +28,7 @@
     <Project Path="1EV/Ejemplos/Ejemplos_Profe/EjemploFormularioValidaciones_3/EjemploFormularioValidaciones_3.csproj" />
     <Project Path="1EV/Ejemplos/Ejemplos_Profe/Ejemplo_ServiciosInterfacesCompletoValidaciones/Ejemplo_Servicios.csproj" />
   </Folder>
-  <Folder Name="/1EV/Examenes/">
+  <Folder Name="/1EV/Examenes/" Id="03aab1b5-5999-ab51-6c9a-bca710762d01">
     <Project Path="Examenes/Examen_Ejemplo/Examen_Ejemplo.csproj" Id="793edda1-679c-4ef6-a6cd-83d344ed2b14" />
   </Folder>
   <Folder Name="/1EV/Práctica_3/">

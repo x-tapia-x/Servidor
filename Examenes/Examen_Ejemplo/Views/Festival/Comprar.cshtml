@@ -1,0 +1,233 @@
+﻿@model Examen_Ejemplo.Models.Entrada
+
+@{
+    ViewData["Title"] = "Comprar Entrada";
+    var evento = ViewBag.Evento as Examen_Ejemplo.Models.EventoViewModel;
+    var precios = ViewBag.Precios as Dictionary<string, double>;
+}
+
+<style>
+
+    body {
+        background-color: #f5f5f4;
+        color: #1c1917;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .mono {
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .ticket-checkout {
+        background: #ffffff;
+        border: 1px solid #e7e5e4;
+        border-radius: 16px;
+        position: relative;
+        max-width: 880px;
+        margin: 0 auto;
+    }
+
+    .ticket-divider {
+        border-top: 2px dashed #e7e5e4;
+        position: relative;
+        margin: 1.75rem 0;
+    }
+
+        .ticket-divider::before,
+        .ticket-divider::after {
+            content: "";
+            position: absolute;
+            top: -11px;
+            width: 20px;
+            height: 20px;
+            background-color: #f5f5f4;
+            border: 1px solid #e7e5e4;
+            border-radius: 50%;
+        }
+
+        .ticket-divider::before {
+            left: -26px;
+            border-left-color: transparent;
+            border-bottom-color: transparent;
+            transform: rotate(45deg);
+        }
+
+        .ticket-divider::after {
+            right: -26px;
+            border-right-color: transparent;
+            border-top-color: transparent;
+            transform: rotate(45deg);
+        }
+
+    .form-label-ticket {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #57534e;
+        margin-bottom: 0.4rem;
+    }
+
+    .form-control-ticket,
+    .form-select-ticket {
+        border: 1px solid #d6d3d1;
+        border-radius: 10px;
+        padding: 0.6rem 0.85rem;
+        font-size: 0.95rem;
+        background-color: #fafaf9;
+        color: #1c1917;
+        transition: all 0.2s ease;
+    }
+
+        .form-control-ticket:focus,
+        .form-select-ticket:focus {
+            background-color: #ffffff;
+            border-color: #1c1917;
+            box-shadow: 0 0 0 3px rgba(28, 25, 23, 0.08);
+            outline: none;
+        }
+
+    .btn-confirmar {
+        background-color: #1c1917;
+        color: #fafaf9;
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.75rem 1.75rem;
+        border: 1px solid #1c1917;
+        transition: all 0.2s ease;
+    }
+
+        .btn-confirmar:hover {
+            background-color: #ea580c;
+            border-color: #ea580c;
+            color: #ffffff;
+        }
+</style>
+
+<div class="container py-5">
+    <!-- Enlace superior para volver -->
+    <div class="mb-4" style="max-width: 880px; margin: 0 auto;">
+        <a asp-action="Index" class="text-decoration-none text-muted small mono">
+            ← VOLVER A CARTELERA
+        </a>
+    </div>
+
+    <!-- Contenedor tipo Ticket -->
+    <div class="ticket-checkout p-4 p-md-5 shadow-sm">
+
+        <!-- Cabecera del Ticket -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-2">
+            <div>
+                <span class="mono small text-muted">RESERVA DE PASE // NO. @Model.IdEvento</span>
+                <h1 class="h2 fw-bold mb-1" style="letter-spacing: -0.02em;">Compra tu entrada</h1>
+                <p class="text-muted mb-0">
+                    Evento seleccionado: <strong class="text-dark">@Model.Nombre</strong>
+                </p>
+            </div>
+            <div class="text-md-end">
+                <span class="mono small fw-semibold px-3 py-1 rounded" style="background-color: #ecfdf5; color: #047857;">
+                    ● @ViewBag.Evento.totalEntradasDisponibles DISPONIBLES
+                </span>
+            </div>
+        </div>
+
+        <!-- Línea punteada con muescas -->
+        <div class="ticket-divider"></div>
+
+        <!-- Alerta de error si falla alguna validación en el controlador -->
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger border-0 rounded-3 small mb-4" style="background-color: #fef2f2; color: #b91c1c;">
+                <strong>Atención:</strong> @ViewBag.Error
+            </div>
+        }
+
+        <!-- Formulario -->
+        <form asp-action="Comprar" method="post">
+            <!-- ID oculto del evento que se está comprando -->
+            <input type="hidden" name="IdEvento" value="@Model.IdEvento" />
+
+            <div class="row g-3">
+                <!-- DNI -->
+                <div class="col-md-3">
+                    <label for="DNI" class="form-label form-label-ticket">DNI (8 dígitos + Letra)</label>
+                    <input type="text"
+                           id="DNI"
+                           asp-for="DNI"
+                           class="form-control form-control-ticket mono"
+                           placeholder="12345678A"
+                           maxlength="9"
+                           />
+                            <!-- required -->
+                    <span asp-validation-for="DNI" class="text-danger"></span>
+                </div>
+
+                <!-- Nombre Completo -->
+                <div class="col-md-4">
+                    <label for="Nombre" class="form-label form-label-ticket">Nombre Completo</label>
+                    <input type="text"
+                           id="Nombre"
+                           asp-for="Nombre"
+                           class="form-control form-control-ticket"
+                           placeholder="Ej. Laura García"
+                           />
+                           <!-- required -->
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+
+                <!-- Edad -->
+                <div class="col-md-2">
+                    <label for="Edad" class="form-label form-label-ticket">Edad (≥ 18)</label>
+                    <input type="number"
+                           id="Edad"
+                           asp-for="Edad"
+                           class="form-control form-control-ticket mono"
+                           />
+                           <!-- min="18" -->
+                           <!--  value="18" -->
+                            <!-- required -->
+                    <span asp-validation-for="Edad" class="text-danger"></span>
+                </div>
+
+                <!-- Tipo de Entrada con precios y stock -->
+                <div class="col-md-3">
+                    <label for="TipoEntrada" class="form-label form-label-ticket">Tipo de Entrada</label>
+                    <select id="TipoEntrada" name="TipoEntrada" class="form-select form-select-ticket">
+                        <!-- required -->
+                        @foreach (var item in @ViewBag.Evento.stockRestante)
+                        {
+                            double precio = (precios != null && precios.ContainsKey(item.Key)) ? precios[item.Key] : 0;
+
+                            if (item.Value > 0)
+                            {
+                                <option value="@item.Key">@item.Key (€@precio)</option>
+                            }
+                            else
+                            {
+                                <option value="@item.Key">@item.Key (Agotado)</option>
+                                <!-- disabled -->
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="TipoEntrada" class="text-danger"></span>
+                </div>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger border-0 rounded-3 small mb-4" style="background-color: #fef2f2; color: #b91c1c;"></div>
+                <!-- 
+                    El valor ModelOnly hace que esa caja roja aparezca únicamente cuando saltan errores generales como el del DNI duplicado, sin repetir los errores individuales que ya salen debajo de cada campo
+                 -->
+            </div>
+
+            <!-- Pie del formulario -->
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mt-4 pt-3 border-top">
+                <span class="small text-muted">
+                    * Solo se permite la compra a mayores de 18 años.
+                </span>
+                <button type="submit" class="btn btn-confirmar d-inline-flex align-items-center justify-content-center gap-2">
+                    <span>Confirmar y Pagar Pase</span>
+                    <span class="mono">→</span>
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>

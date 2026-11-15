@@ -1,5 +1,5 @@
 using Examen_Ejemplo.Interfaces;
-using Examen_Ejemplo.Serevicios;
+using Examen_Ejemplo.Servicios;
 
 var builder = WebApplication.CreateBuilder(args);
 
