@@ -1,4 +1,4 @@
-﻿namespace Examen_Ejemplo.Excepciones
+﻿namespace Examen_Ejemplo2.Excepciones
 {
     public class CompraEntradaException : Exception
     {

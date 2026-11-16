@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Examen_Ejemplo.Models
+namespace Examen_Ejemplo2.Models
 {
     public class Entrada
     {

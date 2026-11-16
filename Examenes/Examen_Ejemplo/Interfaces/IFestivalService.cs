@@ -1,7 +1,7 @@
-﻿using Examen_Ejemplo.Models;
-using Examen_Ejemplo.Servicios;
+﻿using Examen_Ejemplo2.Models;
+using Examen_Ejemplo2.Servicios;
 
-namespace Examen_Ejemplo.Interfaces
+namespace Examen_Ejemplo2.Interfaces
 {
     public interface IFestivalService
     {

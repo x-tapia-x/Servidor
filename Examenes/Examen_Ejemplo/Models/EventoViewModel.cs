@@ -1,4 +1,4 @@
-﻿namespace Examen_Ejemplo.Models
+﻿namespace Examen_Ejemplo2.Models
 {
     public class EventoViewModel:Evento
     {

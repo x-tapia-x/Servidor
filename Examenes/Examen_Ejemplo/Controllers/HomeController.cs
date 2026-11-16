@@ -1,8 +1,8 @@
-using Examen_Ejemplo.Models;
+using Examen_Ejemplo2.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace Examen_Ejemplo.Controllers
+namespace Examen_Ejemplo2.Controllers
 {
     public class HomeController : Controller
     {

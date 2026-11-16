@@ -1,10 +1,10 @@
-﻿using Examen_Ejemplo.Excepciones;
-using Examen_Ejemplo.Interfaces;
-using Examen_Ejemplo.Models;
+﻿using Examen_Ejemplo2.Excepciones;
+using Examen_Ejemplo2.Interfaces;
+using Examen_Ejemplo2.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Examen_Ejemplo.Controllers
+namespace Examen_Ejemplo2.Controllers
 {
     public class FestivalController : Controller
     {

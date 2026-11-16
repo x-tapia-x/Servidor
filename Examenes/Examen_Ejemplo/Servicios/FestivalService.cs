@@ -1,11 +1,11 @@
-﻿using Examen_Ejemplo.Excepciones;
-using Examen_Ejemplo.Interfaces;
-using Examen_Ejemplo.Models;
+﻿using Examen_Ejemplo2.Excepciones;
+using Examen_Ejemplo2.Interfaces;
+using Examen_Ejemplo2.Models;
 using Microsoft.AspNetCore.DataProtection.KeyManagement;
 using System.Collections;
 using System.Diagnostics;
 
-namespace Examen_Ejemplo.Servicios
+namespace Examen_Ejemplo2.Servicios
 {
     public class FestivalService : IFestivalService
     {
@@ -77,14 +77,15 @@ namespace Examen_Ejemplo.Servicios
 
         public bool AgregarAsistente(Entrada entrada)
         {
-            if (asistentes.Any(a => a.DNI == entrada.DNI && a.IdEvento == entrada.IdEvento))
-            {
-                throw new CompraEntradaException("Este DNI ya tiene una entrada comprada para este evento.");
-            }
+
             EventoViewModel evento = catalogo.FirstOrDefault(ev => ev.Id == entrada.IdEvento);
             if(evento == null)
             {
                 throw new CompraEntradaException("El evento seleccionado no existe.");
+            }
+            if (asistentes.Any(a => a.DNI == entrada.DNI && a.IdEvento == entrada.IdEvento))
+            {
+                throw new CompraEntradaException("Este DNI ya tiene una entrada comprada para este evento.");
             }
             if (evento.stockRestante[entrada.TipoEntrada] <= 0)
             {
