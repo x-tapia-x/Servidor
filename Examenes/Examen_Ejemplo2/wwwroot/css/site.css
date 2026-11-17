@@ -31,3 +31,156 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* =========================================
+   ESTILOS GENERALES Y TIPOGRAFÍA
+   ========================================= */
+body {
+    background-color: #f5f5f4;
+    color: #1c1917;
+    font-family: 'Inter', sans-serif;
+}
+
+.mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* =========================================
+   CONTENEDORES TIPO TICKET (Tarjetas y Checkout)
+   ========================================= */
+.ticket-card,
+.ticket-checkout {
+    background: #ffffff;
+    border: 1px solid #e7e5e4;
+    border-radius: 16px;
+    position: relative;
+}
+
+.ticket-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .ticket-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 32px -12px rgba(28, 25, 23, 0.12);
+    }
+
+.ticket-checkout {
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   LÍNEA DE TROQUELADO CON MUESCAS
+   ========================================= */
+.ticket-divider {
+    border-top: 2px dashed #e7e5e4;
+    position: relative;
+    margin: 1.25rem 0;
+}
+
+.ticket-checkout .ticket-divider {
+    margin: 1.75rem 0;
+}
+
+.ticket-divider::before,
+.ticket-divider::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    width: 20px;
+    height: 20px;
+    background-color: #f5f5f4;
+    border: 1px solid #e7e5e4;
+    border-radius: 50%;
+}
+
+.ticket-divider::before {
+    left: -26px;
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    transform: rotate(45deg);
+}
+
+.ticket-divider::after {
+    right: -26px;
+    border-right-color: transparent;
+    border-top-color: transparent;
+    transform: rotate(45deg);
+}
+
+/* =========================================
+   DESGLOSE DE ZONAS
+   ========================================= */
+.zona-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #f5f5f4;
+    font-size: 0.875rem;
+}
+
+    .zona-row:last-child {
+        border-bottom: none;
+    }
+
+/* =========================================
+   FORMULARIOS DE TICKET
+   ========================================= */
+.form-label-ticket {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #57534e;
+    margin-bottom: 0.4rem;
+}
+
+.form-control-ticket,
+.form-select-ticket {
+    border: 1px solid #d6d3d1;
+    border-radius: 10px;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.95rem;
+    background-color: #fafaf9;
+    color: #1c1917;
+    transition: all 0.2s ease;
+}
+
+    .form-control-ticket:focus,
+    .form-select-ticket:focus {
+        background-color: #ffffff;
+        border-color: #1c1917;
+        box-shadow: 0 0 0 3px rgba(28, 25, 23, 0.08);
+        outline: none;
+    }
+
+/* =========================================
+   BOTONES PRINCIPALES
+   ========================================= */
+.btn-ticket,
+.btn-confirmar {
+    background-color: #1c1917;
+    color: #fafaf9;
+    border-radius: 10px;
+    border: 1px solid #1c1917;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-ticket {
+    font-weight: 500;
+    padding: 0.65rem 1rem;
+}
+
+.btn-confirmar {
+    font-weight: 600;
+    padding: 0.75rem 1.75rem;
+}
+
+    .btn-ticket:hover,
+    .btn-confirmar:hover {
+        background-color: #ea580c;
+        border-color: #ea580c;
+        color: #ffffff;
+    }

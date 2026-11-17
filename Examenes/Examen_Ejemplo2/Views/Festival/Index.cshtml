@@ -4,95 +4,6 @@
     ViewData["Title"] = "Cartelera 2026";
 }
 
-<style>
-    
-
-    body {
-        background-color: #f5f5f4; /* Stone 100: tono papel editorial */
-        color: #1c1917;
-        font-family: 'Inter', sans-serif;
-    }
-
-    .mono {
-        font-family: 'JetBrains Mono', monospace;
-    }
-
-    /* Estilo tipo Ticket físico minimalista */
-    .ticket-card {
-        background: #ffffff;
-        border: 1px solid #e7e5e4;
-        border-radius: 16px;
-        position: relative;
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-        .ticket-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 32px -12px rgba(28, 25, 23, 0.12);
-        }
-
-    /* Línea de troquelado con muescas laterales */
-    .ticket-divider {
-        border-top: 2px dashed #e7e5e4;
-        position: relative;
-        margin: 1.25rem 0;
-    }
-
-        .ticket-divider::before,
-        .ticket-divider::after {
-            content: "";
-            position: absolute;
-            top: -11px;
-            width: 20px;
-            height: 20px;
-            background-color: #f5f5f4; /* Mismo color que el fondo del body */
-            border: 1px solid #e7e5e4;
-            border-radius: 50%;
-        }
-
-        .ticket-divider::before {
-            left: -26px;
-            border-left-color: transparent;
-            border-bottom-color: transparent;
-            transform: rotate(45deg);
-        }
-
-        .ticket-divider::after {
-            right: -26px;
-            border-right-color: transparent;
-            border-top-color: transparent;
-            transform: rotate(45deg);
-        }
-
-    .zona-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 0.4rem 0;
-        border-bottom: 1px solid #f5f5f4;
-        font-size: 0.875rem;
-    }
-
-        .zona-row:last-child {
-            border-bottom: none;
-        }
-
-    .btn-ticket {
-        background-color: #1c1917;
-        color: #fafaf9;
-        border-radius: 10px;
-        font-weight: 500;
-        padding: 0.65rem 1rem;
-        transition: all 0.2s ease;
-        border: 1px solid #1c1917;
-    }
-
-        .btn-ticket:hover {
-            background-color: #ea580c; /* Acento cálido sutil al pasar el ratón */
-            border-color: #ea580c;
-            color: #ffffff;
-        }
-</style>
 
 <div class="container py-5">
     <!-- Cabecera editorial minimalista -->
@@ -107,7 +18,7 @@
         </div>
         <div class="col-md-4 text-md-end mt-3 mt-md-0">
             <span class="mono small text-muted">
-                @Model.Count(e => e.disponible) / @Model.Count FECHAS ACTIVAS
+                @Model.Count(e => e.Disponible) / @Model.Count FECHAS ACTIVAS
             </span>
         </div>
     </div>
@@ -134,7 +45,7 @@
                     <!-- Parte superior del ticket: Código y Estado -->
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <span class="mono small text-muted">NO. @evento.Id</span>
-                        @if (evento.disponible)
+                        @if (evento.Disponible)
                         {
                             <span class="mono small fw-semibold px-2 py-1 rounded" style="background-color: #ecfdf5; color: #047857;">
                                 ● DISPONIBLE
@@ -152,10 +63,10 @@
                     <h4 class="fw-bold mb-2" style="letter-spacing: -0.02em; line-height: 1.25;">
                         @evento.Nombre
                     </h4>
-
+                    <span class="small text-muted">@evento.Fecha.ToString("dd/MM/yyyy")</span>
                     <!-- Contador grande de entradas restantes -->
                     <div class="d-flex align-items-baseline gap-2 mt-2">
-                        <span class="mono fs-3 fw-bold">@evento.totalEntradasDisponibles</span>
+                        <span class="mono fs-3 fw-bold">@evento.TotalEntradasDisponibles</span>
                         <span class="small text-muted">entradas totales restantes</span>
                     </div>
 
@@ -167,7 +78,7 @@
                         <div class="mono text-muted mb-2" style="font-size: 0.7rem; letter-spacing: 0.08em;">
                             DESGLOSE POR ZONA
                         </div>
-                        @foreach (var tipo in evento.stockRestante)
+                        @foreach (var tipo in evento.StockRestante)
                         {
                             <div class="zona-row">
                                 <span class="text-secondary fw-medium">@tipo.Key</span>
@@ -180,7 +91,7 @@
 
                     <!-- Botón de acción -->
                     <div class="mt-auto">
-                        @if (evento.disponible)
+                        @if (evento.Disponible)
                         {
                             <a asp-action="Comprar" asp-route-id="@evento.Id" class="btn btn-ticket w-100 d-flex justify-content-between align-items-center">
                                 <span>Obtener pase</span>

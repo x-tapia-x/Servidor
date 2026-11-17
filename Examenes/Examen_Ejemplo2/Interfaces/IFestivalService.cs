@@ -5,8 +5,11 @@ namespace Examen_Ejemplo2.Interfaces
 {
     public interface IFestivalService
     {
-        List<EventoViewModel> ObtenerCatalogo();
-        int getEntradasDisponibles(Evento e);
+        public List<EventoViewModel> ObtenerCatalogo();
+        public List<EventoViewModel> ObtenerCatalogoActual();
+
+        public List<EventoViewModel> ObtenerCatalogoEntreFechas(DateTime fechaDesde, DateTime fechaHasta);
+        public int getEntradasDisponibles(Evento e);
 
         public bool AgregarAsistente(Entrada entrada);
 

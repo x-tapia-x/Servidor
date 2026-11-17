@@ -1,0 +1,123 @@
+﻿@model List<Examen_Ejemplo2.Models.EventoViewModel>
+
+@{
+    ViewData["Title"] = "Buscar Eventos";
+}
+
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-10">
+        <div class="card shadow-sm border-dark">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Buscar Eventos por Fecha</h5>
+            </div>
+            <div class="card-body">
+                <form asp-controller="Festival" asp-action="BuscarEventos" method="post" class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label for="fechaDesde" class="form-label fw-bold">Desde</label>
+                        <input type="date" id="fechaDesde" name="fechaDesde" class="form-control" value="@ViewData["fechaDesde"]" required />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="fechaHasta" class="form-label fw-bold">Hasta</label>
+                        <input type="date" id="fechaHasta" name="fechaHasta" class="form-control" value="@ViewData["fechaHasta"]" required />
+                    </div>
+
+                    <div class="col-md-4 d-flex gap-2">
+                        <button type="submit" class="btn btn-dark w-100">Buscar</button>
+                        <a asp-controller="Festival" asp-action="BuscarEventos" class="btn btn-outline-secondary">Limpiar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        @if (Model != null)
+        {
+            <div class="mt-4">
+                @if (Model.Count == 0)
+                {
+                    <div class="alert alert-warning" role="alert">
+                        No se encontraron eventos entre las fechas seleccionadas.
+                    </div>
+                }
+                else
+                {
+                    <div class="row g-4">
+                        @foreach (var evento in Model)
+                        {
+                            <div class="col-md-6 col-lg-4">
+                                <div class="ticket-card h-100 d-flex flex-column p-4">
+
+                                    <!-- Parte superior del ticket: Código y Estado -->
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="mono small text-muted">NO. @evento.Id</span>
+                                        @if (evento.Disponible)
+                                        {
+                                            <span class="mono small fw-semibold px-2 py-1 rounded" style="background-color: #ecfdf5; color: #047857;">
+                                                ● DISPONIBLE
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="mono small fw-semibold px-2 py-1 rounded" style="background-color: #fef2f2; color: #b91c1c;">
+                                                ✕ AGOTADO
+                                            </span>
+                                        }
+                                    </div>
+
+                                    <!-- Título del Evento -->
+                                    <h4 class="fw-bold mb-2" style="letter-spacing: -0.02em; line-height: 1.25;">
+                                        @evento.Nombre
+                                    </h4>
+                                    <span class="small text-muted">@evento.Fecha.ToString("dd/MM/yyyy")</span>
+
+                                    <!-- Contador grande de entradas restantes -->
+                                    <div class="d-flex align-items-baseline gap-2 mt-2">
+                                        <span class="mono fs-3 fw-bold">@evento.TotalEntradasDisponibles</span>
+                                        <span class="small text-muted">entradas totales restantes</span>
+                                    </div>
+
+                                    <!-- Línea de corte tipo ticket con muescas -->
+                                    <div class="ticket-divider"></div>
+
+                                    <!-- Parte inferior del ticket: Desglose de zonas -->
+                                    <div class="mb-4">
+                                        <div class="mono text-muted mb-2" style="font-size: 0.7rem; letter-spacing: 0.08em;">
+                                            DESGLOSE POR ZONA
+                                        </div>
+                                        @foreach (var tipo in evento.StockRestante)
+                                        {
+                                            <div class="zona-row">
+                                                <span class="text-secondary fw-medium">@tipo.Key</span>
+                                                <span class="mono fw-semibold @(tipo.Value > 0 ? "text-dark" : "text-muted text-decoration-line-through")">
+                                                    @(tipo.Value > 0 ? tipo.Value.ToString("D2") : "00")
+                                                </span>
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <!-- Botón de acción -->
+                                    <div class="mt-auto">
+                                        @if (evento.Disponible)
+                                        {
+                                            <a asp-action="Comprar" asp-route-id="@evento.Id" class="btn btn-ticket w-100 d-flex justify-content-between align-items-center">
+                                                <span>Obtener pase</span>
+                                                <span class="mono">→</span>
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn btn-light text-muted w-100 rounded-3 border" disabled>
+                                                Sin localidades
+                                            </button>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

@@ -10,26 +10,33 @@ namespace Examen_Ejemplo2.Servicios
     public class FestivalService : IFestivalService
     {
         public List<Dictionary<string, double>> ListaDePrecios { get; set; } = new()
-{
-    new Dictionary<string, double>
-    {
-        { "Normal", 50.0 },
-        { "VIP", 120.0 },
-        { "Backstage", 250.0 }
-    },
-    new Dictionary<string, double>
-    {
-        { "Normal", 35.0 },
-        { "VIP", 85.0 },
-        { "Backstage", 180.0 }
-    },
-    new Dictionary<string, double>
-    {
-        { "Normal", 70.0 },
-        { "VIP", 150.0 },
-        { "Backstage", 320.0 }
-    }
-};
+        {
+            new Dictionary<string, double>
+            {
+                { "Normal", 50.0 },
+                { "VIP", 120.0 },
+                { "Backstage", 250.0 }
+            },
+            new Dictionary<string, double>
+            {
+                { "Normal", 35.0 },
+                { "VIP", 85.0 },
+                { "Backstage", 180.0 }
+            },
+            new Dictionary<string, double>
+            {
+                { "Normal", 70.0 },
+                { "VIP", 150.0 },
+                { "Backstage", 320.0 }
+            }
+        };
+
+        List<DateTime> fechas = new List<DateTime>()
+        {
+            new DateTime(2026, 1, 15),
+            new DateTime(2026, 12, 30),
+            new DateTime(2026, 12, 25)
+        };
         /*
         public Dictionary<string, double> precios { get; set; } = new Dictionary<string, double>
         {
@@ -71,14 +78,16 @@ namespace Examen_Ejemplo2.Servicios
 
             for (int i = 0; i < nombreEventos.Count; i++)
             {
+                int totalEntradas = stockInicial.Values.Sum();
                 EventoViewModel evento = new EventoViewModel()
                 {
                     Id = i + 1,
                     Nombre = nombreEventos[i],
-                    stockRestante = new Dictionary<string, int>(stockInicial),
-                    totalEntradasDisponibles = stockInicial.Values.Sum(),
-                    disponible = stockInicial.Values.Sum() > 0,
-                    Precios = ListaDePrecios[i]
+                    StockRestante = new Dictionary<string, int>(stockInicial),
+                    TotalEntradasDisponibles = totalEntradas,
+                    Disponible = totalEntradas > 0,
+                    Precios = new Dictionary<string, double>(ListaDePrecios[i]),
+                    Fecha = fechas[i]
                 };
 
                 catalogo.Add(evento);
@@ -92,17 +101,31 @@ namespace Examen_Ejemplo2.Servicios
             return catalogo;
         }
 
+        public List<EventoViewModel> ObtenerCatalogoActual()
+        {
+            DateTime hoy = DateTime.Today;
+            return catalogo.FindAll(c => c.Fecha>=hoy);
+        }
+
+        public List<EventoViewModel> ObtenerCatalogoEntreFechas(DateTime fechaDesde, DateTime fechaHasta)
+        {
+            return catalogo.FindAll(c => c.Fecha >= fechaDesde && c.Fecha <= fechaHasta);
+        }
+
         public int getEntradasDisponibles(Evento e)
         {
             // Usa LINQ sobre el diccionario para sumar las cantidades restantes
-            return e.stockRestante.Sum(x => x.Value);
+            return e.StockRestante.Sum(x => x.Value);
         }
 
         public bool AgregarAsistente(Entrada entrada)
         {
-
             EventoViewModel evento = catalogo.FirstOrDefault(ev => ev.Id == entrada.IdEvento);
-            if(evento == null)
+            if(evento.Fecha.Date < DateTime.Today)
+            {
+                throw new CompraEntradaException("Evento no disponible");
+            }
+            if (evento == null)
             {
                 throw new CompraEntradaException("El evento seleccionado no existe.");
             }
@@ -110,12 +133,12 @@ namespace Examen_Ejemplo2.Servicios
             {
                 throw new CompraEntradaException("Este DNI ya tiene una entrada comprada para este evento.");
             }
-            if (evento.stockRestante[entrada.TipoEntrada] <= 0)
+            if (evento.StockRestante[entrada.TipoEntrada] <= 0)
             {
                 throw new CompraEntradaException($"No quedan entradas disponibles de tipo {entrada.TipoEntrada}.");
             }
             asistentes.Add(entrada);
-            evento.stockRestante[entrada.TipoEntrada]--;
+            evento.StockRestante[entrada.TipoEntrada]--;
             return true;
         }
 

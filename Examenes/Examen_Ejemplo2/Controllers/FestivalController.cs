@@ -19,13 +19,13 @@ namespace Examen_Ejemplo2.Controllers
         // GET: FestivalController
         public ActionResult Index()
         {
-            List<EventoViewModel> catalogo = _festivalService.ObtenerCatalogo();
+            List<EventoViewModel> catalogo = _festivalService.ObtenerCatalogoActual();
 
             for (int i = 0; i < catalogo.Count; i++) {
                 EventoViewModel e = catalogo[i];
                 int disponibles = _festivalService.getEntradasDisponibles(e);
-                e.totalEntradasDisponibles = disponibles;
-                e.disponible = disponibles > 0;
+                e.TotalEntradasDisponibles = disponibles;
+                e.Disponible = disponibles > 0;
             }
             
             return View(catalogo);
@@ -35,7 +35,7 @@ namespace Examen_Ejemplo2.Controllers
         public ActionResult Comprar(int Id)
         {
             // CORREGIR
-            EventoViewModel evento = _festivalService.ObtenerCatalogo().FirstOrDefault(e => e.Id == Id);
+            EventoViewModel evento = _festivalService.ObtenerCatalogoActual().FirstOrDefault(e => e.Id == Id);
             if (evento == null) return NotFound();
 
             ViewBag.Evento = evento;
@@ -82,6 +82,20 @@ namespace Examen_Ejemplo2.Controllers
             return View(entradas);
         }
 
+        [HttpGet]
+        public ActionResult BuscarEventos()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult BuscarEventos(DateTime? fechaDesde, DateTime? fechaHasta)
+        {
+            var eventos = _festivalService.ObtenerCatalogoEntreFechas(fechaDesde.Value, fechaHasta.Value);
+            ViewData["fechaDesde"] = fechaDesde?.ToString("yyyy-MM-dd");
+            ViewData["fechaHasta"] = fechaHasta?.ToString("yyyy-MM-dd");
+            return View(eventos);
+        }
 
         // GET: FestivalController/Details/5
         public ActionResult Details(int id)

@@ -2,7 +2,7 @@
 {
     public class EventoViewModel:Evento
     {
-        public Boolean disponible { get; set; }
-        public int totalEntradasDisponibles { get; set; }
+        public Boolean Disponible { get; set; }
+        public int TotalEntradasDisponibles { get; set; }
     }
 }
