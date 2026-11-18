@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/1EV/">
+    <Project Path="1EV/GestionFP/GestionFP.csproj" Id="af5ab7ed-888b-449d-8dda-ffcc6f8abbfa" />
     <Project Path="1EV/MiPortafolio2/MiPortafolio2.csproj" Id="4aa06314-a440-4bc3-a19c-08e71360e42a" />
     <Project Path="1EV/Practica2_1_1/Practica2_1_1.csproj" Id="ee4f9831-ed93-4362-b740-3596de1969ac" />
     <Project Path="GestorDeTareasPersonales/GestorDeTareasPersonales.csproj" Id="d6e1d543-1c78-4f70-9ffc-22c94398f037" />
@@ -10,6 +11,7 @@
   </Folder>
   <Folder Name="/1EV/Ejemplos/">
     <Project Path="1EV/Ejemplos/checkradios/checkradios.csproj" />
+    <Project Path="1EV/Ejemplos/EjemploFormularioCompleto/EjemploFormularioCompleto.csproj" Id="f6bf58fc-315f-42cb-9e97-4d3bbfc41269" />
     <Project Path="1EV/Ejemplos/EjemploServiciosTipo/EjemploServiciosTipo.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb1/EjemploWeb1.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb2/EjemploWeb2.csproj" />
@@ -28,8 +30,9 @@
     <Project Path="1EV/Ejemplos/Ejemplos_Profe/EjemploFormularioValidaciones_3/EjemploFormularioValidaciones_3.csproj" />
     <Project Path="1EV/Ejemplos/Ejemplos_Profe/Ejemplo_ServiciosInterfacesCompletoValidaciones/Ejemplo_Servicios.csproj" />
   </Folder>
-  <Folder Name="/1EV/Examenes/" Id="03aab1b5-5999-ab51-6c9a-bca710762d01">
+  <Folder Name="/1EV/Examenes/">
     <Project Path="Examenes/Examen_Ejemplo/Examen_Ejemplo.csproj" Id="793edda1-679c-4ef6-a6cd-83d344ed2b14" />
+    <Project Path="Examenes/Examen_Ejemplo2/Examen_Ejemplo2.csproj" />
   </Folder>
   <Folder Name="/1EV/Práctica_3/">
     <Project Path="1EV/Práctica_3/P3_Ejer_02/P3_Ejer_02.csproj" />
