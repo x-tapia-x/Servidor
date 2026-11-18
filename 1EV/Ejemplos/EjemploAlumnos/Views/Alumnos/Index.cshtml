@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Datos del alumno";
+}
+@{
+    ViewData["Title"] = "Matricular alumno";
+}
+
+<h1>Matricular alumno</h1>
+
+<div asp-validation-summary="All" style="color:red"></div>
+<form asp-controller="Alumnos"
+      asp-action="Resultado"
+      method="post">
+
+    <h3>Nombre del alumno</h3>
+
+    <input type="text" name="Nombre" />
+
+    <h3>Selecciona el turno</h3>
+
+    <input type="radio" name="Turno" value="Mañana" />
+    <label>Mañana</label>
+
+    <br />
+
+    <input type="radio" name="Turno" value="Tarde" />
+    <label>Tarde</label>
+
+    <h3>¿Tiene beca?</h3>
+
+    <input type="checkbox" name="Beca" value="Sí" />
+    <label>Sí, tiene beca</label>
+
+    <h3>Selecciona las asignaturas</h3>
+
+    <input type="checkbox" name="Asignaturas" value="Programación" />
+    <label>Programación</label>
+
+    <br />
+
+    <input type="checkbox" name="Asignaturas" value="Bases de Datos" />
+    <label>Bases de Datos</label>
+
+    <br />
+
+    <input type="checkbox" name="Asignaturas" value="Lenguajes de Marcas" />
+    <label>Lenguajes de Marcas</label>
+
+    <br />
+
+    <input type="checkbox" name="Asignaturas" value="Entornos de Desarrollo" />
+    <label>Entornos de Desarrollo</label>
+
+    <br /><br />
+
+    <button type="submit">Matricular</button>
+
+</form>
+<br />
+
+<a asp-controller="Alumnos" asp-action="Lista">
+    Ver lista de alumnos
+</a>

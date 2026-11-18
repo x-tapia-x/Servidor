@@ -33,6 +33,7 @@
   <Folder Name="/1EV/Examenes/">
     <Project Path="Examenes/Examen_Ejemplo/Examen_Ejemplo.csproj" Id="793edda1-679c-4ef6-a6cd-83d344ed2b14" />
     <Project Path="Examenes/Examen_Ejemplo2/Examen_Ejemplo2.csproj" />
+    <Project Path="Examenes/Ex_1ev_GeisonTapia/Ex_1ev_GeisonTapia.csproj" />
   </Folder>
   <Folder Name="/1EV/Práctica_3/">
     <Project Path="1EV/Práctica_3/P3_Ejer_02/P3_Ejer_02.csproj" />

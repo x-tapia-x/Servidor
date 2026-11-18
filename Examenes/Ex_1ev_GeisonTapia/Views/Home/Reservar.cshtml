@@ -1,0 +1,103 @@
+﻿@model Ex_1ev_GeisonTapia.Models.ReservaViajeViewModel
+
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+<div class="container py-4">
+    <!-- Cabecera principal -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+        <div>
+            <h1 class="fw-bold text-primary mb-1">
+                <i class="fa-solid fa-car-side me-2"></i>Reservar Viaje
+            </h1>
+            <p class="text-muted mb-0">Reserva tu próximo trayecto compartido.</p>
+        </div>
+
+    </div>
+</div>
+<!-- Mensajes de error con ViewData -->
+@if(ViewData["message"] != null){
+<div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+    <i class="fa-solid fa-triangle-exclamation me-2"> @ViewData["message"] </i>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+</div>
+}
+
+   
+<div class="container py-4 text-light">
+    <!-- Botón Volver -->
+
+    
+    <div class="row g-4">
+        <!-- Formulario de Reserva -->
+
+        <div class="card  border-secondary shadow-lg p-4">
+            <h2 class="text-info fw-bold mb-1">
+                <i class="fa-solid fa-ticket me-2"></i> Formalizar Reserva
+            </h2>
+            <p class="text-secondary mb-4">Completa los datos del titular de la reserva y el número de plazas.</p>
+
+            <form asp-action="Reservar" method="post">
+
+                <!-- Campo oculto -->
+                <input type="hidden" asp-for="Id" />
+                <div class="row g-3">
+                    <!-- DNI -->
+                    <div class="col-md-6">
+                        <label asp-for="Dni" class="form-label">DNI del Titular (8 dígitos + Letra) </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-black border-secondary text-info">
+                                <i class="fa-solid fa-id-card"></i>
+                            </span>
+                            <input asp-for="Dni" class="form-control bg-dark text-light border-secondary" placeholder="12345678A" />
+                        </div>
+                        <span asp-validation-for="Dni" class="text-danger"></span>
+
+                    </div>
+
+                    <!-- Número de Pasajeros -->
+                    <div class="col-md-6">
+                        <label asp-for="PlazasReservadas" class="form-label text-muted">Nº de Pasajeros </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-black border-secondary text-info">
+                                <i class="fa-solid fa-users"></i>
+                            </span>
+                            <input asp-for="PlazasReservadas" id="inputPasajeros"
+                                   type="number"
+                                   class="form-control bg-dark text-light border-secondary" />
+                        </div>
+                        <span asp-validation-for="PlazasReservadas" class="text-danger"></span>
+
+                    </div>
+
+                    <!-- Nombre Completo -->
+                    <div class="col-12">
+                        <label asp-for="Nombre" class="form-label text-muted">Nombre y Apellidos del Titular</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-black border-secondary text-info">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input asp-for="Nombre" class="form-control bg-dark text-light border-secondary" placeholder="Ej. Laura García Martínez" />
+                        </div>
+                            <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Botón de Envío -->
+                <div class="d-flex justify-content-end border-top border-secondary pt-4 mt-4">
+                    <button type="submit" class="btn btn-info btn-lg fw-bold px-4">
+                        <i class="fa-solid fa-check-circle me-2"></i> Confirmar Reserva
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+</div>
+

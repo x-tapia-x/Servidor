@@ -1,0 +1,40 @@
+﻿@model EjemploAlumnos.Models.Alumno
+
+@{
+    ViewData["Title"] = "Datos recibidos";
+}
+
+<h1>Alumno matriculado</h1>
+
+<p><strong>Nombre:</strong> @Model.Nombre</p>
+
+<p><strong>Turno:</strong> @Model.Turno</p>
+
+<p>
+    <strong>Beca:</strong>
+
+    @if (Model.Beca != null)
+    {
+        <span>Sí tiene beca</span>
+    }
+    else
+    {
+        <span>No tiene beca</span>
+    }
+</p>
+
+<h3>Asignaturas seleccionadas:</h3>
+
+@if (Model.Asignaturas != null)
+{
+    <ul>
+        @foreach (string asignatura in Model.Asignaturas)
+        {
+            <li>@asignatura</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No ha seleccionado asignaturas.</p>
+}
