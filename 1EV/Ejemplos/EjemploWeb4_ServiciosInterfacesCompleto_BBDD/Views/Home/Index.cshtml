@@ -1,0 +1,56 @@
+﻿@model List<EjemploWeb4_ServiciosInterfacesCompleto.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Listado de Usuarios";
+}
+
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Listado de Usuarios</h2>
+        <a asp-controller="Home" asp-action="AddUsuario" class="btn btn-primary">
+            <i class="bi bi-person-plus-fill me-1"></i> REGÍSTRATE
+        </a>
+    </div>
+    
+            @{
+                int i = 1;
+            }
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Nickname</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th></th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var usuario in Model)
+                {
+                    <tr>
+                        <td>@i</td>
+                        <td>@usuario.Nickname</td>
+                        <td>@usuario.Name</td>
+                        <td>@usuario.Email</td>
+                        <td><a asp-action="Editar" asp-route-id="@i" class="btn btn-sm btn-outline-primary">Editar</a></td>
+                        <td><a asp-action="Eliminar" asp-route-id="@i" class="btn btn-sm btn-outline-danger">Eliminar</a></td>
+                        <td>
+                            <a asp-action="CambiarContrasenya" asp-route-id="@i" class="btn btn-sm btn-outline-warning">Cambiar contraseña</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3" class="text-center text-muted py-3">No hay usuarios registrados.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

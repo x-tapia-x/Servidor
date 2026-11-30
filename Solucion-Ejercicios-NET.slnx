@@ -19,6 +19,7 @@
     <Project Path="1EV/Ejemplos/EjemploWeb4_Servicios/EjemploWeb4_Servicios.csproj" Id="e92ad1d0-2bf6-4e14-96f3-de983af5cf5f" />
     <Project Path="1EV/Ejemplos/EjemploWeb4_ServiciosInterfaces/EjemploWeb4_ServiciosInterfaces.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb4_ServiciosInterfacesCompleto/EjemploWeb4_ServiciosInterfacesCompleto.csproj" />
+    <Project Path="1EV/Ejemplos/EjemploWeb4_ServiciosInterfacesCompleto_BBDD/EjemploWeb4_ServiciosInterfacesCompleto_BBDD.csproj" />
     <Project Path="1EV/Ejemplos/EjemploWeb4_ServiciosValidaciones/EjemploWeb4_ServiciosValidaciones.csproj" />
     <Project Path="1EV/Ejemplos/Ejemplo_LinQ/Ejemplo_LinQ.csproj" Id="253f9e57-3abc-424f-937b-b383f6aa7a44" />
     <Project Path="EjemploWeb5_Formularios_1/EjemploWeb5_Formularios_1.csproj" Id="913c8f0d-70fa-4d57-9a46-ed225c32a5d9" />
