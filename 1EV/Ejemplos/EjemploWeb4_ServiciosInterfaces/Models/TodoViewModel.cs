@@ -1,5 +1,5 @@
 ﻿
-namespace EjemploWeb4_ServiciosValidaciones.Models
+namespace EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Models
 {
     public class TodoViewModel
     {

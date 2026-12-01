@@ -1,5 +1,7 @@
-using EjemploWeb4_ServiciosValidaciones.Servicios;
-using EjemploWeb4_ServiciosValidaciones.Interfaces;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Servicios;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Interfaces;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,7 +9,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 // ****** AÑADIDO POR MI
-builder.Services.AddSingleton<IRepositorioUsu,RepositorioUsuarios>();
+builder.Services.AddDbContext<UsuariosContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("sqlUsuarios")));
+
+builder.Services.AddTransient<IRepositorioUsu,RepositorioUsuarios>();
 
 // ****** FIN AÑADIDO POR MI
 

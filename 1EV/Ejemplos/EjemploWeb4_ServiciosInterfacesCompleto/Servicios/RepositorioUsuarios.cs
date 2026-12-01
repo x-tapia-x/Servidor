@@ -1,8 +1,8 @@
-﻿using EjemploWeb4_ServiciosValidaciones.Interfaces;
-using EjemploWeb4_ServiciosValidaciones.Models;
-using EjemploWeb4_ServiciosValidaciones.Servicios;
+﻿using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Interfaces;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Models;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Servicios;
 
-namespace EjemploWeb4_ServiciosValidaciones.Servicios
+namespace EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Servicios
 {
     public class RepositorioUsuarios : IRepositorioUsu
     {

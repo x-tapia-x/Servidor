@@ -1,45 +1,30 @@
-﻿using EjemploWeb4_ServiciosValidaciones.Interfaces;
-using EjemploWeb4_ServiciosValidaciones.Models;
-using EjemploWeb4_ServiciosValidaciones.Servicios;
+﻿using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Interfaces;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Models;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Servicios;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Data;
 
-namespace EjemploWeb4_ServiciosValidaciones.Servicios
+namespace EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Servicios
 {
     public class RepositorioUsuarios : IRepositorioUsu
     {
-        private List<Usuario> usuarios;
         private Tutor t;
 
-        public RepositorioUsuarios()
+        private UsuariosContext _context;
+
+        // Recibimos el contexto por inyección de dependencias en el constructor
+        public RepositorioUsuarios(UsuariosContext context)
         {
-            usuarios = new List<Usuario>()
-            {
-                 new Usuario()
-                {                    Nickname = "rosaro",
-                    Name = "Rosa Rodriguez",
-                    Password = "passwrosa",
-                    Email = "rosa@gmail.com"
-
-                },
-                new Usuario()
-                {
-                    Nickname = "juanito",
-                    Name = "Juan Pérez",
-                    Password = "passwjuan",
-                    Email = "juan@gmail.com"
-
-                }
-            };
+            _context = context;
             t = new Tutor()
             {
                 Name = "Rosa",
                 Email = "DAW2"
             };
-
         }
 
         public List<Usuario> GetUsuarios()
         {
-            return usuarios;
+            return _context.Usuarios.OrderBy(u => u.Id).ToList();
         }
 
         public Tutor GetTutor()
@@ -47,37 +32,46 @@ namespace EjemploWeb4_ServiciosValidaciones.Servicios
             return t;
         }
 
-        public Usuario GetFirst()
-        {
-            return usuarios[0];
-        }
+ 
 
         public void Anyadir(Usuario usuario)
         {
-            usuarios.Add(usuario);
+            _context.Usuarios.Add(usuario);
+            _context.SaveChanges();
         }
 
         public Usuario GetUsuario(int id)
         {
-            return usuarios[id-1];
+            return _context.Usuarios.FirstOrDefault(u => u.Id == id);
         }
 
         public Usuario GetUsuario(string email)
         {
-            foreach (var u in usuarios)
+            return _context.Usuarios.FirstOrDefault(u => u.Email == email);
+            // return _context.Usuarios.Find(email); // buscar por el campo clave (primary key) de la tabla, que en este caso es el email
+        }
+
+
+        public bool EditarUsuario()
+        {
+            return true;
+        }
+
+        public Usuario EditarNickname(string email, string nuevoNickname)
+        {
+            Usuario u = GetUsuario(email);
+            if (u != null)
             {
-                if (u.Email == email)
-                {
-                    return u;
-                }
+                u.Nickname = nuevoNickname;
+                _context.SaveChanges();
             }
-            return null;
-            // return usuarios.FirstOrDefault(u => u.Email == email);)
+            return u;
         }
 
         public void Eliminar(Usuario usuario)
         {
-            usuarios.Remove(usuario);
+            _context.Usuarios.Remove(usuario);
+            _context.SaveChanges();
         }
 
     }

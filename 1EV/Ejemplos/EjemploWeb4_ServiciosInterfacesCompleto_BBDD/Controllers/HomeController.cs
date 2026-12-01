@@ -1,11 +1,11 @@
-using EjemploWeb4_ServiciosValidaciones.Interfaces;
-using EjemploWeb4_ServiciosValidaciones.Models;
-using EjemploWeb4_ServiciosValidaciones.Servicios;
-using EjemploWeb4_ServiciosValidaciones.Models;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Interfaces;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Models;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Servicios;
+using EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace EjemploWeb4_ServiciosValidaciones.Controllers
+namespace EjemploWeb4_ServiciosInterfacesCompleto_BBDD.Controllers
 {
     public class HomeController : Controller
     {
@@ -32,11 +32,6 @@ namespace EjemploWeb4_ServiciosValidaciones.Controllers
             return View(todoViewModel);
         }
 
-        public IActionResult Primero()
-        {
-            return View(miRepo.GetFirst());
-        }
-
         [HttpGet]
         public IActionResult AddUsuario()
         {
@@ -60,10 +55,9 @@ namespace EjemploWeb4_ServiciosValidaciones.Controllers
         [HttpPost]
         public IActionResult Editar(Usuario usuario)
         {
-            Usuario u= miRepo.GetUsuario(usuario.Email);
-            if (u != null)
+            if(miRepo.EditarNickname(usuario.Email, usuario.Nickname) == null)
             {
-                u.Nickname = usuario.Nickname;
+                return NotFound();
             }
             return RedirectToAction("Index");
         }
