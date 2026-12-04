@@ -1,0 +1,78 @@
+﻿@model EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Models.Usuario
+
+@{
+    ViewData["Title"] = "Registrar Usuario";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-5">
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-body p-4 p-sm-5">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold">Crear Cuenta</h2>
+                        <p class="text-muted small">Ingresa tus datos para registrarte</p>
+                    </div>
+
+                    <form asp-controller="Home" asp-action="AddUsuario" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                        <!-- Nickname -->
+                        <div class="mb-3">
+                            <label asp-for="Nickname" class="form-label font-weight-medium">Nickname</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary">
+                                    <i class="bi bi-at"></i>
+                                </span>
+                                <input asp-for="Nickname" class="form-control" placeholder="ej. usuario123" required />
+                            </div>
+                            <span asp-validation-for="Nickname" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Nombre -->
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label font-weight-medium">Nombre</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary">
+                                    <i class="bi bi-person"></i>
+                                </span>
+                                <input asp-for="Name" class="form-control" placeholder="Tu nombre completo" required />
+                            </div>
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label font-weight-medium">Correo Electrónico</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="correo@ejemplo.com" required />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label font-weight-medium">Contraseña</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-secondary">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+                                <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" required />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Registrarse</button>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Volver a la lista</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

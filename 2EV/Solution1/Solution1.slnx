@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Ejemplos/" />
+  <Folder Name="/Ejemplos/Mios/">
+    <Project Path="../Ejemplos/Mios/EjemploWeb4_ServiciosInterfacesCompleto_BBDD2/EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.csproj" />
+  </Folder>
+  <Folder Name="/Ejemplos/Profe/" />
+  <Folder Name="/Ejercicios/" />
+  <Folder Name="/Ejercicios/Práctica5_BBDD/">
+    <Project Path="../Ejercicios/Práctica5_BBDD/GestorDeTareasPersonales_BBDD/GestorDeTareasPersonales_PorClase.csproj" />
+  </Folder>
+</Solution>

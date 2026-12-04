@@ -1,0 +1,187 @@
+﻿@model IEnumerable<GestorDeTareasPersonales_PorClase.Models.Tarea>
+
+@{
+    ViewData["Title"] = "Mis Tareas";
+
+    int totalTareas = Model.Count();
+    int completadas = Model.Count(t => t.Completada);
+    int pendientes = Model.Count(t => !t.Completada);
+    int porcentaje = totalTareas > 0 ? (int)Math.Round((double)completadas / totalTareas * 100) : 0;
+    
+    // Cálculo matemático para el anillo SVG (radio = 34, circunferencia ≈ 213.6)
+    double circunferencia = 213.6;
+    double offset = circunferencia - (porcentaje / 100.0 * circunferencia);
+}
+
+<div class="obsidian-stage">
+    <!-- Luz ambiental decorativa superior -->
+    <div class="ambient-glow"></div>
+
+    <div class="container py-5 position-relative z-1">
+        
+        <!-- Cabecera tipo Studio / Command Center -->
+        <header class="studio-header">
+            <div class="header-left">
+                <div class="status-badge-live">
+                    <span class="pulse-beacon"></span>
+                    <span>WORKSPACE ACTIVO · @DateTime.Now.ToString("dd MMM yyyy").ToUpper()</span>
+                </div>
+                <h1 class="studio-title">Centro de <span>Operaciones</span></h1>
+                <p class="studio-subtitle">Control ejecutivo de entregables, plazos críticos y flujo de ejecución.</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn-neon-disabled" disabled title="Módulo en desarrollo">
+                    <span class="btn-icon">+</span>
+                    <span>Nueva Tarea</span>
+                    <span class="badge-soon">SOON</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Panel Bento de Alto Contraste con Anillo SVG -->
+        <section class="command-grid">
+            <!-- Tarjeta 1: Total -->
+            <div class="metric-tile tile-total">
+                <div class="tile-bg-pattern"></div>
+                <div class="tile-header">
+                    <span class="tile-code">SYS // 01</span>
+                    <span class="tile-tag">TOTAL</span>
+                </div>
+                <div class="tile-main">
+                    <span class="tile-number">@totalTareas.ToString("D2")</span>
+                    <span class="tile-label">Tareas registradas</span>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2: Completadas -->
+            <div class="metric-tile tile-done">
+                <div class="tile-header">
+                    <span class="tile-code">SYS // 02</span>
+                    <span class="tile-tag tag-emerald">COMPLETADAS</span>
+                </div>
+                <div class="tile-main">
+                    <span class="tile-number text-emerald">@completadas.ToString("D2")</span>
+                    <span class="tile-label">Objetivos cerrados</span>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3: Pendientes -->
+            <div class="metric-tile tile-pending">
+                <div class="tile-header">
+                    <span class="tile-code">SYS // 03</span>
+                    <span class="tile-tag tag-amber">EN COLA</span>
+                </div>
+                <div class="tile-main">
+                    <span class="tile-number text-amber">@pendientes.ToString("D2")</span>
+                    <span class="tile-label">Requieren acción</span>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4: Anillo de Eficiencia Radial -->
+            <div class="metric-tile tile-radial">
+                <div class="radial-info">
+                    <span class="tile-code">RENDIMIENTO GLOBAL</span>
+                    <h3 class="radial-heading">Índice de Ejecución</h3>
+                    <p class="radial-sub">
+                        @(porcentaje == 100 ? "¡Todo al día! Sin tareas pendientes." : $"{completadas} de {totalTareas} tareas finalizadas con éxito.")
+                    </p>
+                </div>
+                
+                <div class="radial-chart-wrapper">
+                    <svg class="radial-svg" width="84" height="84" viewBox="0 0 84 84">
+                        <defs>
+                            <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#34d399" />
+                                <stop offset="100%" stop-color="#059669" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="radial-track" cx="42" cy="42" r="34" />
+                        <circle class="radial-progress"
+                                cx="42" cy="42" r="34"
+                                stroke="url(#emeraldGrad)"
+                                stroke-dasharray="@circunferencia.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                stroke-dashoffset="@offset.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+                    </svg>
+                    <div class="radial-value">
+                        @porcentaje<span>%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Separador de Sección con Contador -->
+        <div class="section-bar">
+            <span class="section-bar-title">COLA DE EJECUCIÓN</span>
+            <div class="section-bar-line"></div>
+            <span class="section-bar-count">@totalTareas ELEMENTOS</span>
+        </div>
+
+        <!-- Grid de Tarjetas Táctiles -->
+        <section class="cards-matrix">
+            @foreach (var tarea in Model)
+            {
+                bool estaVencida = !tarea.Completada && tarea.FechaLimite < DateTime.Now;
+                string cardState = tarea.Completada ? "state-done" : (estaVencida ? "state-overdue" : "state-active");
+
+                <article class="ops-card @cardState">
+                    <!-- Barra superior de acento luminoso -->
+                    <div class="card-top-beam"></div>
+
+                    <div class="ops-card-inner">
+                        <!-- Meta superior -->
+                        <div class="ops-meta">
+                            <div class="ops-status">
+                                <span class="ops-dot"></span>
+                                <span>@(tarea.Completada ? "FINALIZADA" : (estaVencida ? "PLAZO VENCIDO" : "ACTIVA"))</span>
+                            </div>
+                            <span class="ops-serial">ID-@tarea.Id.ToString("D3")</span>
+                        </div>
+
+                        <!-- Contenido principal -->
+                        <div class="ops-content">
+                            <h2 class="ops-title">@tarea.Titulo</h2>
+                            <p class="ops-desc">@tarea.Descripcion</p>
+                        </div>
+
+                        <!-- Línea de tiempo visual -->
+                        <div class="ops-timeline">
+                            <div class="timeline-node">
+                                <span class="node-kicker">APERTURA</span>
+                                <span class="node-date">@tarea.FechaApertura.ToString("dd MMM yyyy")</span>
+                            </div>
+                            
+                            <div class="timeline-connector">
+                                <span class="connector-arrow">→</span>
+                            </div>
+
+                            <div class="timeline-node text-end">
+                                <span class="node-kicker">LÍMITE</span>
+                                <span class="node-date @(estaVencida ? "text-crimson" : "")">
+                                    @tarea.FechaLimite.ToString("dd MMM yyyy")
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Botón de acción táctil -->
+                        <a asp-action="CambiarEstado"
+                           asp-route-id="@tarea.Id"
+                           class="ops-action-btn">
+                            @if (tarea.Completada)
+                            {
+                                <span class="btn-symbol">↺</span>
+                                <span>Reabrir Tarea</span>
+                            }
+                            else
+                            {
+                                <span class="btn-symbol">✓</span>
+                                <span>Completar Entrega</span>
+                            }
+                        </a>
+                    </div>
+                </article>
+            }
+        </section>
+
+    </div>
+</div>
