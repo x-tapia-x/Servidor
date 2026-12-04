@@ -1,5 +1,7 @@
 using GestorDeTareasPersonales_PorClase.Models;
 using GestorDeTareasPersonales_PorClase.Servicios;
+using GestorDeTareasPersonales_PorClase.Data;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,7 +9,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 // ****** AÑADIDO POR MI
-builder.Services.AddSingleton<RepositorioTareas>();
+
+builder.Services.AddDbContext<TareasContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("sqlDaw")));
+
+builder.Services.AddTransient<RepositorioTareas>();
 
 // ****** FIN AÑADIDO POR MI
 
