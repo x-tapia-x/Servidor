@@ -1,0 +1,125 @@
+-- =========================================================================
+-- 1. CREAR Y SELECCIONAR LA BASE DE DATOS DAW
+-- =========================================================================
+IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = N'DAW')
+BEGIN
+    CREATE DATABASE DAW;
+END
+GO
+
+USE DAW;
+GO
+
+-- =========================================================================
+-- 2. ELIMINAR SOLO LAS TABLAS DE PELÍCULAS SI YA EXISTEN
+-- (Orden inverso a las llaves foráneas para evitar errores)
+-- =========================================================================
+DROP TABLE IF EXISTS InfoPeliculas;
+DROP TABLE IF EXISTS Peliculas;
+DROP TABLE IF EXISTS Generos;
+GO
+
+-- =========================================================================
+-- 3. CREACIÓN DE TABLAS
+-- =========================================================================
+
+-- Tabla: Generos
+CREATE TABLE Generos (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Genero NVARCHAR(100) NOT NULL UNIQUE
+);
+GO
+
+-- Tabla: Peliculas
+CREATE TABLE Peliculas (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Titulo NVARCHAR(200) NOT NULL,
+    FechaEstreno DATE NOT NULL,
+    GeneroId INT NOT NULL,
+    Precio DECIMAL(10, 2) NOT NULL,
+    CONSTRAINT FK_Peliculas_Generos FOREIGN KEY (GeneroId) REFERENCES Generos(Id)
+);
+GO
+
+-- Tabla: InfoPeliculas (Relación 1 a 1 con Peliculas)
+CREATE TABLE InfoPeliculas (
+    PeliculaId INT PRIMARY KEY,
+    Director NVARCHAR(150) NOT NULL,
+    Sinopsis NVARCHAR(MAX) NULL,
+    ActorPrincipal NVARCHAR(150) NULL,
+    ActrizPrincipal NVARCHAR(150) NULL,
+    CONSTRAINT FK_InfoPeliculas_Peliculas FOREIGN KEY (PeliculaId) 
+        REFERENCES Peliculas(Id) ON DELETE CASCADE
+);
+GO
+
+-- =========================================================================
+-- 4. INSERCIÓN DE DATOS DE PRUEBA
+-- =========================================================================
+
+-- Datos para Generos (Ids 1 al 8)
+INSERT INTO Generos (Genero)
+VALUES 
+    (N'Ciencia Ficción'), -- 1
+    (N'Drama'),           -- 2
+    (N'Acción'),          -- 3
+    (N'Animación'),       -- 4
+    (N'Thriller'),        -- 5
+    (N'Comedia'),         -- 6
+    (N'Terror'),          -- 7
+    (N'Fantasía');        -- 8
+GO
+
+-- Datos para Peliculas (Ids 1 al 13)
+INSERT INTO Peliculas (Titulo, FechaEstreno, GeneroId, Precio)
+VALUES 
+    (N'Inception', '2010-07-16', 1, 9.99),
+    (N'El Padrino', '1972-03-24', 2, 12.50),
+    (N'Mad Max: Furia en la carretera', '2015-05-15', 3, 8.95),
+    (N'Interstellar', '2014-11-07', 1, 11.99),
+    (N'El viaje de Chihiro', '2001-07-20', 4, 9.50),
+    (N'Parásitos', '2019-05-30', 5, 10.99),
+    (N'Pulp Fiction', '1994-10-14', 5, 8.50),
+    (N'El Señor de los Anillos: La Comunidad del Anillo', '2001-12-19', 8, 12.99),
+    (N'El Resplandor', '1980-05-23', 7, 7.99),
+    (N'Superbad', '2007-08-17', 6, 6.50),
+    (N'Dune: Parte Dos', '2024-03-01', 1, 14.99),
+    (N'Spider-Man: Un nuevo universo', '2018-12-14', 4, 9.99),
+    (N'Gladiator', '2000-05-05', 3, 8.99);
+GO
+
+-- Datos para InfoPeliculas (PeliculaId del 1 al 13)
+INSERT INTO InfoPeliculas (PeliculaId, Director, Sinopsis, ActorPrincipal, ActrizPrincipal)
+VALUES 
+    (1, N'Christopher Nolan', N'Un ladrón que roba secretos corporativos mediante tecnología de sueños recibe la tarea de implantar una idea.', N'Leonardo DiCaprio', N'Elliot Page'),
+    (2, N'Francis Ford Coppola', N'El patriarca envejecido de una dinastía del crimen organizado transfiere el control de su imperio a su hijo reacio.', N'Marlon Brando', N'Diane Keaton'),
+    (3, N'George Miller', N'En un páramo postapocalíptico, una mujer se rebela contra un gobernante tiránico con la ayuda de un grupo de prisioneras y Max.', N'Tom Hardy', N'Charlize Theron'),
+    (4, N'Christopher Nolan', N'Un grupo de exploradores viaja a través de un agujero de gusano en el espacio para asegurar la supervivencia de la humanidad.', N'Matthew McConaughey', N'Anne Hathaway'),
+    (5, N'Hayao Miyazaki', N'Una niña de 10 años deambula por un mundo gobernado por dioses, brujas y espíritus.', N'Miyu Irino', N'Rumi Hiiragi'),
+    (6, N'Bong Joon-ho', N'La codicia y la discriminación de clases amenazan la relación entre la adinerada familia Park y el empobrecido clan Kim.', N'Song Kang-ho', N'Cho Yeo-jeong'),
+    (7, N'Quentin Tarantino', N'Las vidas de dos sicarios, un boxeador y un gánster se entrelazan en cuatro historias de violencia y redención.', N'John Travolta', N'Uma Thurman'),
+    (8, N'Peter Jackson', N'Un hobbit de la Comarca y ocho compañeros emprenden un viaje para destruir el poderoso Anillo Único.', N'Elijah Wood', N'Cate Blanchett'),
+    (9, N'Stanley Kubrick', N'Una familia se dirige a un hotel aislado para pasar el invierno, donde una presencia siniestra influye en el padre.', N'Jack Nicholson', N'Shelley Duvall'),
+    (10, N'Greg Mottola', N'Dos estudiantes codependientes lidian con la ansiedad de separación mientras planean una fiesta antes de la universidad.', N'Jonah Hill', N'Emma Stone'),
+    (11, N'Denis Villeneuve', N'Paul Atreides se une a Chani y a los Fremen mientras busca venganza contra quienes destruyeron a su familia.', N'Timothée Chalamet', N'Zendaya'),
+    (12, N'Bob Persichetti', N'Miles Morales se convierte en el Spider-Man de su universo y se une a héroes de otras dimensiones.', N'Shameik Moore', N'Hailee Steinfeld'),
+    (13, N'Ridley Scott', N'Un exgeneral romano busca venganza contra el corrupto emperador que asesinó a su familia.', N'Russell Crowe', N'Connie Nielsen');
+GO
+
+-- =========================================================================
+-- 5. COMPROBACIÓN FINAL
+-- =========================================================================
+SELECT 
+    p.Id,
+    p.Titulo,
+    g.Genero,
+    p.FechaEstreno,
+    p.Precio,
+    i.Director,
+    i.ActorPrincipal,
+    i.ActrizPrincipal
+FROM Peliculas p
+INNER JOIN Generos g ON p.GeneroId = g.Id
+INNER JOIN InfoPeliculas i ON p.Id = i.PeliculaId
+ORDER BY p.Id;
+GO

@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using GestorDeTareasPersonales_PorClase.Models;
+using GestorDeTareasPersonales_BBDD.Models;
 
-namespace GestorDeTareasPersonales_PorClase.Data
+namespace GestorDeTareasPersonales_BBDD.Data
 {
     public class TareasContext : DbContext
     {

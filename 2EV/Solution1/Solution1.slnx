@@ -6,6 +6,7 @@
   <Folder Name="/Ejemplos/Profe/" />
   <Folder Name="/Ejercicios/" />
   <Folder Name="/Ejercicios/Práctica5_BBDD/">
-    <Project Path="../Ejercicios/Práctica5_BBDD/GestorDeTareasPersonales_BBDD/GestorDeTareasPersonales_PorClase.csproj" />
+    <Project Path="../Ejercicios/Práctica5_BBDD/AlquilerDePeliculas/AlquilerDePeliculas.csproj" Id="b544bd97-32bb-4560-a01c-7ae7773fe814" />
+    <Project Path="../Ejercicios/Práctica5_BBDD/GestorDeTareasPersonales_BBDD/GestorDeTareasPersonales_BBDD.csproj" />
   </Folder>
 </Solution>

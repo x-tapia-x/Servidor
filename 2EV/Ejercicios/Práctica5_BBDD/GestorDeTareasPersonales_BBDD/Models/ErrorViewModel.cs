@@ -1,4 +1,4 @@
-namespace GestorDeTareasPersonales_PorClase.Models
+namespace GestorDeTareasPersonales_BBDD.Models
 {
     public class ErrorViewModel
     {

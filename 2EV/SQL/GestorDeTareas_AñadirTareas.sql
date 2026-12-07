@@ -1,8 +1,24 @@
--- 2. Seleccionar la base de datos DAW
+-- =========================================================================
+-- 1. CREAR Y SELECCIONAR LA BASE DE DATOS DAW
+-- =========================================================================
+IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = N'DAW')
+BEGIN
+    CREATE DATABASE DAW;
+END
+GO
+
 USE DAW;
 GO
 
--- 3. Crear la tabla Tareas
+-- =========================================================================
+-- 2. ELIMINAR SOLO LA TABLA TAREAS SI YA EXISTE
+-- =========================================================================
+DROP TABLE IF EXISTS Tareas;
+GO
+
+-- =========================================================================
+-- 3. CREAR LA TABLA TAREAS
+-- =========================================================================
 CREATE TABLE Tareas (
     Id INT IDENTITY(1,1) PRIMARY KEY,
     Titulo NVARCHAR(200) NULL,
@@ -13,7 +29,11 @@ CREATE TABLE Tareas (
 );
 GO
 
--- 4. Insertar datos aprovechando los valores automáticos (FechaApertura y Completada)
+-- =========================================================================
+-- 4. INSERTAR DATOS DE PRUEBA
+-- =========================================================================
+
+-- Aprovechando los valores automáticos (FechaApertura y Completada)
 INSERT INTO Tareas (Titulo, Descripcion, FechaLimite)
 VALUES 
     (
@@ -33,7 +53,7 @@ VALUES
     );
 GO
 
--- 5. Insertar una tarea ya completada y con fecha personalizada
+-- Insertar una tarea ya completada y con fecha personalizada
 INSERT INTO Tareas (Titulo, Descripcion, FechaApertura, FechaLimite, Completada)
 VALUES (
     N'Crear base de datos DAW', 
@@ -44,6 +64,8 @@ VALUES (
 );
 GO
 
--- 6. Verificar el resultado final
+-- =========================================================================
+-- 5. VERIFICAR EL RESULTADO FINAL
+-- =========================================================================
 SELECT * FROM Tareas;
 GO

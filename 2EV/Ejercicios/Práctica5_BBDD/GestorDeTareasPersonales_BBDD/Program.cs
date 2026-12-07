@@ -1,6 +1,6 @@
-using GestorDeTareasPersonales_PorClase.Models;
-using GestorDeTareasPersonales_PorClase.Servicios;
-using GestorDeTareasPersonales_PorClase.Data;
+using GestorDeTareasPersonales_BBDD.Models;
+using GestorDeTareasPersonales_BBDD.Servicios;
+using GestorDeTareasPersonales_BBDD.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

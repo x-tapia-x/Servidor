@@ -1,7 +1,7 @@
-﻿using GestorDeTareasPersonales_PorClase.Models;
-using GestorDeTareasPersonales_PorClase.Data;
+﻿using GestorDeTareasPersonales_BBDD.Models;
+using GestorDeTareasPersonales_BBDD.Data;
 
-namespace GestorDeTareasPersonales_PorClase.Servicios
+namespace GestorDeTareasPersonales_BBDD.Servicios
 {
     public class RepositorioTareas
     {
@@ -27,6 +27,9 @@ namespace GestorDeTareasPersonales_PorClase.Servicios
             {
                 // Si estaba en false pasa a true, y viceversa
                 tarea.Completada = !tarea.Completada;
+
+                // Confirma y ejecuta el UPDATE en la base de datos
+                _context.SaveChanges();
             }
         }
     }

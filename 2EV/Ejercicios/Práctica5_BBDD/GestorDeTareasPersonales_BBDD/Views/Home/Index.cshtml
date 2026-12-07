@@ -1,4 +1,4 @@
-﻿@model IEnumerable<GestorDeTareasPersonales_PorClase.Models.Tarea>
+﻿@model IEnumerable<GestorDeTareasPersonales_BBDD.Models.Tarea>
 
 @{
     ViewData["Title"] = "Mis Tareas";
@@ -164,7 +164,8 @@
                         </div>
 
                         <!-- Botón de acción táctil -->
-                        <a asp-action="CambiarEstado"
+                        <a asp-controller="Home"
+                           asp-action="CambiarEstado"
                            asp-route-id="@tarea.Id"
                            class="ops-action-btn">
                             @if (tarea.Completada)

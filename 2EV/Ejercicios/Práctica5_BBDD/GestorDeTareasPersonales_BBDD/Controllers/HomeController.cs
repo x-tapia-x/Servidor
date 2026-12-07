@@ -1,9 +1,9 @@
-using GestorDeTareasPersonales_PorClase.Models;
-using GestorDeTareasPersonales_PorClase.Servicios;
+using GestorDeTareasPersonales_BBDD.Models;
+using GestorDeTareasPersonales_BBDD.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace GestorDeTareasPersonales_PorClase.Controllers
+namespace GestorDeTareasPersonales_BBDD.Controllers
 {
     public class HomeController : Controller
     {
@@ -15,7 +15,8 @@ namespace GestorDeTareasPersonales_PorClase.Controllers
 
         public IActionResult Index()
         {
-            return View(miRepo.GetTareas());
+            var tareas = miRepo.GetTareas();
+            return View(tareas);
         }
 
         public IActionResult CambiarEstado(int id)
