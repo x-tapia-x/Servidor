@@ -1,4 +1,6 @@
-﻿<div class="editorial-cinema-page">
+﻿@model IEnumerable<AlquilerDePeliculas.Models.Pelicula>
+
+<div class="editorial-cinema-page">
     <div class="container py-5">
 
         <!-- Cabecera Editorial de Festival -->
@@ -31,181 +33,56 @@
 
         <!-- Grid de Tarjetas estilo Ticket de Cine Troquelado -->
         <section class="ticket-grid">
+            @foreach(var peli in Model)
+            {
+                <!-- PELÍCULA 1 -->
+                <article class="cinema-ticket" >
+                    <!-- Parte superior del ticket -->
+                    <div class="ticket-upper">
+                        <div class="ticket-header-meta">
+                            <span class="ticket-genre">@peli.Genero</span>
+                            <span class="ticket-code">Nº @peli.Id</span>
+                        </div>
 
-            <!-- PELÍCULA 1 -->
-            <article class="cinema-ticket">
-                <!-- Parte superior del ticket -->
-                <div class="ticket-upper">
-                    <div class="ticket-header-meta">
-                        <span class="ticket-genre">CIENCIA FICCIÓN</span>
-                        <span class="ticket-code">N° 001</span>
+                        <h2 class="ticket-movie-title">@peli.Titulo</h2>
+
+                        <div class="ticket-release-row">
+                            <span class="release-kicker">ESTRENO EN SALAS</span>
+                            <span class="release-date">@peli.FechaEstreno.ToString("dd MMMM yyyy")</span>
+                        </div>
                     </div>
 
-                    <h2 class="ticket-movie-title">Interstellar</h2>
-
-                    <div class="ticket-release-row">
-                        <span class="release-kicker">ESTRENO EN SALAS</span>
-                        <span class="release-date">07 Noviembre 2014</span>
-                    </div>
-                </div>
-
-                <!-- Línea de corte troquelada con muescas laterales -->
-                <div class="ticket-perforation">
-                    <span class="notch notch-left"></span>
-                    <div class="perforation-line"></div>
-                    <span class="notch notch-right"></span>
-                </div>
-
-                <!-- Talón inferior del ticket: Precio + Acciones -->
-                <div class="ticket-stub">
-                    <div class="stub-price-block">
-                        <span class="stub-label">TARIFA ALQUILER</span>
-                        <div class="stub-price">4,99 <small>€</small></div>
+                    <!-- Línea de corte troquelada con muescas laterales -->
+                    <div class="ticket-perforation">
+                        <span class="notch notch-left"></span>
+                        <div class="perforation-line"></div>
+                        <span class="notch notch-right"></span>
                     </div>
 
-                    <div class="stub-actions">
-                        <!-- Details -->
-                        <a href="#" class="btn-stub btn-stub-details" title="Ver ficha completa y carátula">
-                            Details
-                        </a>
-                        <!-- Edit (solo precio) -->
-                        <a href="#" class="btn-stub btn-stub-edit" title="Modificar precio de alquiler">
-                            Editar €
-                        </a>
-                        <!-- Delete -->
-                        <a href="#" class="btn-stub btn-stub-delete" title="Eliminar película">
-                            ✕
-                        </a>
+                    <!-- Talón inferior del ticket: Precio + Acciones -->
+                    <div class="ticket-stub">
+                        <div class="stub-price-block">
+                            <span class="stub-label">TARIFA ALQUILER</span>
+                            <div class="stub-price">@peli.Precio.ToString("F2") <small>€</small></div>
+                        </div>
+
+                        <div class="stub-actions">
+                            <!-- Details -->
+                            <a asp-action="Details" asp-route-id="@peli.Id" class="btn-stub btn-stub-details" title="Ver ficha completa y carátula">
+                                Details
+                            </a>
+                            <!-- Edit (solo precio) -->
+                            <a asp-action="Edit" asp-route-id="@peli.Id" class="btn-stub btn-stub-edit" title="Modificar precio de alquiler">
+                                Editar €
+                            </a>
+                            <!-- Delete -->
+                            <a asp-action="Delete" asp-route-id="@peli.Id" class="btn-stub btn-stub-delete" title="Eliminar película">
+                                ✕
+                            </a>
+                        </div>
                     </div>
-                </div>
-            </article>
-
-            <!-- PELÍCULA 2 -->
-            <article class="cinema-ticket">
-                <div class="ticket-upper">
-                    <div class="ticket-header-meta">
-                        <span class="ticket-genre">THRILLER · DRAMA</span>
-                        <span class="ticket-code">N° 002</span>
-                    </div>
-
-                    <h2 class="ticket-movie-title">Parásitos</h2>
-
-                    <div class="ticket-release-row">
-                        <span class="release-kicker">ESTRENO EN SALAS</span>
-                        <span class="release-date">30 Mayo 2019</span>
-                    </div>
-                </div>
-
-                <div class="ticket-perforation">
-                    <span class="notch notch-left"></span>
-                    <div class="perforation-line"></div>
-                    <span class="notch notch-right"></span>
-                </div>
-
-                <div class="ticket-stub">
-                    <div class="stub-price-block">
-                        <span class="stub-label">TARIFA ALQUILER</span>
-                        <div class="stub-price">3,95 <small>€</small></div>
-                    </div>
-
-                    <div class="stub-actions">
-                        <a href="#" class="btn-stub btn-stub-details" title="Ver ficha completa y carátula">
-                            Details
-                        </a>
-                        <a href="#" class="btn-stub btn-stub-edit" title="Modificar precio de alquiler">
-                            Editar €
-                        </a>
-                        <a href="#" class="btn-stub btn-stub-delete" title="Eliminar película">
-                            ✕
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- PELÍCULA 3 -->
-            <article class="cinema-ticket">
-                <div class="ticket-upper">
-                    <div class="ticket-header-meta">
-                        <span class="ticket-genre">ACCIÓN · NEO-NOIR</span>
-                        <span class="ticket-code">N° 003</span>
-                    </div>
-
-                    <h2 class="ticket-movie-title">El Caballero Oscuro</h2>
-
-                    <div class="ticket-release-row">
-                        <span class="release-kicker">ESTRENO EN SALAS</span>
-                        <span class="release-date">18 Julio 2008</span>
-                    </div>
-                </div>
-
-                <div class="ticket-perforation">
-                    <span class="notch notch-left"></span>
-                    <div class="perforation-line"></div>
-                    <span class="notch notch-right"></span>
-                </div>
-
-                <div class="ticket-stub">
-                    <div class="stub-price-block">
-                        <span class="stub-label">TARIFA ALQUILER</span>
-                        <div class="stub-price">4,50 <small>€</small></div>
-                    </div>
-
-                    <div class="stub-actions">
-                        <a href="#" class="btn-stub btn-stub-details" title="Ver ficha completa y carátula">
-                            Details
-                        </a>
-                        <a href="#" class="btn-stub btn-stub-edit" title="Modificar precio de alquiler">
-                            Editar €
-                        </a>
-                        <a href="#" class="btn-stub btn-stub-delete" title="Eliminar película">
-                            ✕
-                        </a>
-                    </div>
-                </div>
-            </article>
-
-            <!-- PELÍCULA 4 -->
-            <article class="cinema-ticket">
-                <div class="ticket-upper">
-                    <div class="ticket-header-meta">
-                        <span class="ticket-genre">ANIMACIÓN · FANTASÍA</span>
-                        <span class="ticket-code">N° 004</span>
-                    </div>
-
-                    <h2 class="ticket-movie-title">El Viaje de Chihiro</h2>
-
-                    <div class="ticket-release-row">
-                        <span class="release-kicker">ESTRENO EN SALAS</span>
-                        <span class="release-date">20 Julio 2001</span>
-                    </div>
-                </div>
-
-                <div class="ticket-perforation">
-                    <span class="notch notch-left"></span>
-                    <div class="perforation-line"></div>
-                    <span class="notch notch-right"></span>
-                </div>
-
-                <div class="ticket-stub">
-                    <div class="stub-price-block">
-                        <span class="stub-label">TARIFA ALQUILER</span>
-                        <div class="stub-price">3,50 <small>€</small></div>
-                    </div>
-
-                    <div class="stub-actions">
-                        <a href="#" class="btn-stub btn-stub-details" title="Ver ficha completa y carátula">
-                            Details
-                        </a>
-                        <a href="#" class="btn-stub btn-stub-edit" title="Modificar precio de alquiler">
-                            Editar €
-                        </a>
-                        <a href="#" class="btn-stub btn-stub-delete" title="Eliminar película">
-                            ✕
-                        </a>
-                    </div>
-                </div>
-            </article>
-
+                </article>
+            }
         </section>
 
     </div>

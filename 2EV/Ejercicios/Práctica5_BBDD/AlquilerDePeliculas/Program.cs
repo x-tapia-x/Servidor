@@ -1,7 +1,20 @@
+using AlquilerDePeliculas.Data;
+using AlquilerDePeliculas.Servicios;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// ****** AÑADIDO POR MI
+
+builder.Services.AddDbContext<PeliculasContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("sqlDaw")));
+
+builder.Services.AddTransient<RepositorioPeliculas>();
+
+// ****** FIN AÑADIDO POR MI
 
 var app = builder.Build();
 

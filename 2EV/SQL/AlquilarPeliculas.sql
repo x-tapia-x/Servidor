@@ -48,6 +48,7 @@ CREATE TABLE InfoPeliculas (
     Sinopsis NVARCHAR(MAX) NULL,
     ActorPrincipal NVARCHAR(150) NULL,
     ActrizPrincipal NVARCHAR(150) NULL,
+    Caratula NVARCHAR(500) NULL,
     CONSTRAINT FK_InfoPeliculas_Peliculas FOREIGN KEY (PeliculaId) 
         REFERENCES Peliculas(Id) ON DELETE CASCADE
 );
@@ -89,21 +90,21 @@ VALUES
 GO
 
 -- Datos para InfoPeliculas (PeliculaId del 1 al 13)
-INSERT INTO InfoPeliculas (PeliculaId, Director, Sinopsis, ActorPrincipal, ActrizPrincipal)
+INSERT INTO InfoPeliculas (PeliculaId, Director, Sinopsis, ActorPrincipal, ActrizPrincipal, Caratula)
 VALUES 
-    (1, N'Christopher Nolan', N'Un ladrón que roba secretos corporativos mediante tecnología de sueños recibe la tarea de implantar una idea.', N'Leonardo DiCaprio', N'Elliot Page'),
-    (2, N'Francis Ford Coppola', N'El patriarca envejecido de una dinastía del crimen organizado transfiere el control de su imperio a su hijo reacio.', N'Marlon Brando', N'Diane Keaton'),
-    (3, N'George Miller', N'En un páramo postapocalíptico, una mujer se rebela contra un gobernante tiránico con la ayuda de un grupo de prisioneras y Max.', N'Tom Hardy', N'Charlize Theron'),
-    (4, N'Christopher Nolan', N'Un grupo de exploradores viaja a través de un agujero de gusano en el espacio para asegurar la supervivencia de la humanidad.', N'Matthew McConaughey', N'Anne Hathaway'),
-    (5, N'Hayao Miyazaki', N'Una niña de 10 años deambula por un mundo gobernado por dioses, brujas y espíritus.', N'Miyu Irino', N'Rumi Hiiragi'),
-    (6, N'Bong Joon-ho', N'La codicia y la discriminación de clases amenazan la relación entre la adinerada familia Park y el empobrecido clan Kim.', N'Song Kang-ho', N'Cho Yeo-jeong'),
-    (7, N'Quentin Tarantino', N'Las vidas de dos sicarios, un boxeador y un gánster se entrelazan en cuatro historias de violencia y redención.', N'John Travolta', N'Uma Thurman'),
-    (8, N'Peter Jackson', N'Un hobbit de la Comarca y ocho compañeros emprenden un viaje para destruir el poderoso Anillo Único.', N'Elijah Wood', N'Cate Blanchett'),
-    (9, N'Stanley Kubrick', N'Una familia se dirige a un hotel aislado para pasar el invierno, donde una presencia siniestra influye en el padre.', N'Jack Nicholson', N'Shelley Duvall'),
-    (10, N'Greg Mottola', N'Dos estudiantes codependientes lidian con la ansiedad de separación mientras planean una fiesta antes de la universidad.', N'Jonah Hill', N'Emma Stone'),
-    (11, N'Denis Villeneuve', N'Paul Atreides se une a Chani y a los Fremen mientras busca venganza contra quienes destruyeron a su familia.', N'Timothée Chalamet', N'Zendaya'),
-    (12, N'Bob Persichetti', N'Miles Morales se convierte en el Spider-Man de su universo y se une a héroes de otras dimensiones.', N'Shameik Moore', N'Hailee Steinfeld'),
-    (13, N'Ridley Scott', N'Un exgeneral romano busca venganza contra el corrupto emperador que asesinó a su familia.', N'Russell Crowe', N'Connie Nielsen');
+    (1, N'Christopher Nolan', N'Un ladrón que roba secretos corporativos mediante tecnología de sueños recibe la tarea de implantar una idea.', N'Leonardo DiCaprio', N'Elliot Page', N'/images/caratulas/inception.jpg'),
+    (2, N'Francis Ford Coppola', N'El patriarca envejecido de una dinastía del crimen organizado transfiere el control de su imperio a su hijo reacio.', N'Marlon Brando', N'Diane Keaton', N'/images/caratulas/el-padrino.jpg'),
+    (3, N'George Miller', N'En un páramo postapocalíptico, una mujer se rebela contra un gobernante tiránico con la ayuda de un grupo de prisioneras y Max.', N'Tom Hardy', N'Charlize Theron', N'/images/caratulas/mad-max.jpg'),
+    (4, N'Christopher Nolan', N'Un grupo de exploradores viaja a través de un agujero de gusano en el espacio para asegurar la supervivencia de la humanidad.', N'Matthew McConaughey', N'Anne Hathaway', N'/images/caratulas/interstellar.jpg'),
+    (5, N'Hayao Miyazaki', N'Una niña de 10 años deambula por un mundo gobernado por dioses, brujas y espíritus.', N'Miyu Irino', N'Rumi Hiiragi', N'/images/caratulas/chihiro.jpg'),
+    (6, N'Bong Joon-ho', N'La codicia y la discriminación de clases amenazan la relación entre la adinerada familia Park y el empobrecido clan Kim.', N'Song Kang-ho', N'Cho Yeo-jeong', N'/images/caratulas/parasitos.jpg'),
+    (7, N'Quentin Tarantino', N'Las vidas de dos sicarios, un boxeador y un gánster se entrelazan en cuatro historias de violencia y redención.', N'John Travolta', N'Uma Thurman', N'/images/caratulas/pulp-fiction.jpg'),
+    (8, N'Peter Jackson', N'Un hobbit de la Comarca y ocho compañeros emprenden un viaje para destruir el poderoso Anillo Único.', N'Elijah Wood', N'Cate Blanchett', N'/images/caratulas/esdla-comunidad.jpg'),
+    (9, N'Stanley Kubrick', N'Una familia se dirige a un hotel aislado para pasar el invierno, donde una presencia siniestra influye en el padre.', N'Jack Nicholson', N'Shelley Duvall', N'/images/caratulas/el-resplandor.jpg'),
+    (10, N'Greg Mottola', N'Dos estudiantes codependientes lidian con la ansiedad de separación mientras planean una fiesta antes de la universidad.', N'Jonah Hill', N'Emma Stone', N'/images/caratulas/superbad.jpg'),
+    (11, N'Denis Villeneuve', N'Paul Atreides se une a Chani y a los Fremen mientras busca venganza contra quienes destruyeron a su familia.', N'Timothée Chalamet', N'Zendaya', N'/images/caratulas/dune-2.jpg'),
+    (12, N'Bob Persichetti', N'Miles Morales se convierte en el Spider-Man de su universo y se une a héroes de otras dimensiones.', N'Shameik Moore', N'Hailee Steinfeld', N'/images/caratulas/spiderman-universo.jpg'),
+    (13, N'Ridley Scott', N'Un exgeneral romano busca venganza contra el corrupto emperador que asesinó a su familia.', N'Russell Crowe', N'Connie Nielsen', N'/images/caratulas/gladiator.jpg');
 GO
 
 -- =========================================================================
@@ -117,7 +118,8 @@ SELECT
     p.Precio,
     i.Director,
     i.ActorPrincipal,
-    i.ActrizPrincipal
+    i.ActrizPrincipal,
+    i.Caratula
 FROM Peliculas p
 INNER JOIN Generos g ON p.GeneroId = g.Id
 INNER JOIN InfoPeliculas i ON p.Id = i.PeliculaId

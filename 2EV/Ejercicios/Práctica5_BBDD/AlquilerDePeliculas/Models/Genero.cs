@@ -7,13 +7,15 @@ namespace AlquilerDePeliculas.Models
     public class Genero
     {
         [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Column("Id")]
         public int Id { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "El género es obligatorio")]
         [StringLength(50)]
-        public string? Nombre { get; set; }
+        [Column("Genero")] // Mapea la propiedad 'Nombre' a la columna 'Genero' de la BD
+        public string Nombre { get; set; } = string.Empty;
 
-        // Propiedad de navegación: Un género tiene muchas películas
         public ICollection<Pelicula> Peliculas { get; set; } = new List<Pelicula>();
     }
 }

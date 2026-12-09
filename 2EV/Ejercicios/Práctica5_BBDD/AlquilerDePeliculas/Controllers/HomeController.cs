@@ -1,4 +1,5 @@
 using AlquilerDePeliculas.Models;
+using AlquilerDePeliculas.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
@@ -6,9 +7,15 @@ namespace AlquilerDePeliculas.Controllers
 {
     public class HomeController : Controller
     {
+        RepositorioPeliculas miRepo;
+        public HomeController(RepositorioPeliculas repo)
+        {
+            miRepo = repo;
+        }
         public IActionResult Index()
         {
-            return View();
+            var peliculas = miRepo.GetPeliculas();
+            return View(peliculas);
         }
 
         public IActionResult Crear()
@@ -16,14 +23,30 @@ namespace AlquilerDePeliculas.Controllers
             return View();
         }
 
-        public IActionResult Editar()
+        [HttpGet]
+        public IActionResult Editar(int Id)
         {
-            return View();
+            var pelicula = miRepo.buscarPelicula(Id);
+            return View(pelicula);
         }
 
-        public IActionResult Detalles()
+        [HttpPost]
+        public IActionResult Editar(Pelicula pelicula)
         {
-            return View();
+            if (ModelState.IsValid)
+            {
+                // Guardar cambios en la base de datos
+                // miRepo.ActualizarPelicula(pelicula);
+                return RedirectToAction("Index");
+            }
+            return View(pelicula);
+        }
+
+        [HttpGet]
+        public IActionResult Detalles(int Id)
+        {
+            var pelicula = miRepo.buscarPelicula(Id);
+            return View(pelicula);
         }
 
 

@@ -7,24 +7,37 @@ namespace AlquilerDePeliculas.Models
     public class InfoPelicula
     {
         [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Column("Id")]
         public int Id { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "El director es obligatorio")]
         [StringLength(100)]
-        public string? Director { get; set; }
+        [Column("Director")]
+        public string Director { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "La sinopsis es obligatoria")]
         [StringLength(500)]
-        public string? Sinopsis { get; set; }
+        [Column("Sinopsis")]
+        public string Sinopsis { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "El actor principal es obligatorio")]
         [StringLength(100)]
-        public string? ActorPrincipal { get; set; }
+        [Column("ActorPrincipal")]
+        public string ActorPrincipal { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "La actriz principal es obligatoria")]
         [StringLength(100)]
-        public string? ActrizPrincipal { get; set; }
+        [Column("ActrizPrincipal")]
+        public string ActrizPrincipal { get; set; } = string.Empty;
 
-        // --- RELACIÓN CON PELÍCULA (1 a 1) ---
-        public int PeliculaId { get; set; } // Clave foránea hacia Peliculas
+        [Column("Caratula")]
+        public string? Caratula { get; set; }
+
+        [Column("PeliculaId")]
+        public int PeliculaId { get; set; }
+
         [ForeignKey("PeliculaId")]
-        public Pelicula? Pelicula { get; set; } // Navegación de vuelta al padre
+        public Pelicula? Pelicula { get; set; }
     }
 }
