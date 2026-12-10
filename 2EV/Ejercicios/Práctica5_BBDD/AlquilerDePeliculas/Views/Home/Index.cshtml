@@ -24,6 +24,23 @@
             </div>
         </header>
 
+        <!-- Notificaciones TempData (Éxito / Error) -->
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show my-3" role="alert">
+                <strong>✓</strong> @TempData["Mensaje"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show my-3" role="alert">
+                <strong>⚠</strong> @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+
         <!-- Cinta de estado / Filtro visual -->
         <div class="marquee-strip">
             <span class="marquee-tag">● EN CARTELERA</span>
@@ -40,7 +57,7 @@
                     <!-- Parte superior del ticket -->
                     <div class="ticket-upper">
                         <div class="ticket-header-meta">
-                            <span class="ticket-genre">@peli.Genero</span>
+                            <span class="ticket-genre">@peli.Genero.Nombre</span>
                             <span class="ticket-code">Nº @peli.Id</span>
                         </div>
 
@@ -68,15 +85,15 @@
 
                         <div class="stub-actions">
                             <!-- Details -->
-                            <a asp-action="Details" asp-route-id="@peli.Id" class="btn-stub btn-stub-details" title="Ver ficha completa y carátula">
+                            <a asp-action="Detalles" asp-route-id="@peli.Id" class="btn-stub btn-stub-details" title="Ver ficha completa y carátula">
                                 Details
                             </a>
                             <!-- Edit (solo precio) -->
-                            <a asp-action="Edit" asp-route-id="@peli.Id" class="btn-stub btn-stub-edit" title="Modificar precio de alquiler">
+                            <a asp-action="Editar" asp-route-id="@peli.Id" class="btn-stub btn-stub-edit" title="Modificar precio de alquiler">
                                 Editar €
                             </a>
                             <!-- Delete -->
-                            <a asp-action="Delete" asp-route-id="@peli.Id" class="btn-stub btn-stub-delete" title="Eliminar película">
+                            <a asp-action="Eliminar" asp-route-id="@peli.Id" class="btn-stub btn-stub-delete" title="Eliminar película">
                                 ✕
                             </a>
                         </div>

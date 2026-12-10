@@ -1,11 +1,30 @@
-﻿<div class="editorial-cinema-page">
+﻿@model AlquilerDePeliculas.Models.Pelicula
+
+<div class="editorial-cinema-page">
     <div class="container py-5">
 
         <!-- Barra superior -->
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-            <a href="#" class="back-link">← Volver a la Cartelera</a>
-            <span class="dossier-code">EXPEDIENTE TÉCNICO · REF #001</span>
+            <a asp-action="Index" class="back-link">← Volver a la Cartelera</a>
+            <span class="dossier-code">EXPEDIENTE TÉCNICO · @Model.Id</span>
         </div>
+
+        <!-- Notificaciones TempData (Éxito / Error) -->
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+                <strong>✓</strong> @TempData["Mensaje"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                <strong>⚠</strong> @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
 
         <!-- Dossier Principal -->
         <article class="movie-dossier">
@@ -13,8 +32,8 @@
             <!-- Columna Izquierda: Carátula + Tarifa destacada -->
             <aside class="dossier-poster-col">
                 <div class="poster-frame">
-                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=700&q=80"
-                         alt="Carátula de Interstellar"
+                    <img src="@Model.InfoPelicula.Caratula"
+                         alt="Carátula de @Model.Titulo"
                          class="dossier-poster-img" />
                     <span class="poster-corner-tag">CARÁTULA OFICIAL</span>
                 </div>
@@ -33,17 +52,17 @@
             <div class="dossier-info-col">
                 
                 <div class="dossier-header-meta">
-                    <span class="ticket-genre">CIENCIA FICCIÓN</span>
-                    <span class="dossier-release">ESTRENO: <strong>07 NOVIEMBRE 2014</strong></span>
+                    <span class="ticket-genre">@Model.Genero</span>
+                    <span class="dossier-release">ESTRENO: <strong>@Model.FechaEstreno</strong></span>
                 </div>
 
-                <h1 class="dossier-title">Interstellar</h1>
+                <h1 class="dossier-title">@Model.Titulo</h1>
 
                 <!-- Bloque Sinopsis -->
                 <div class="dossier-synopsis-block">
                     <span class="dossier-kicker">SINOPSIS ARGUMENTAL</span>
                     <p class="dossier-synopsis-text">
-                        Al ver que la vida en la Tierra está llegando a su fin, un grupo de exploradores liderados por el piloto Cooper y la científica Amelia emprende la misión más importante de la historia de la humanidad: viajar más allá de nuestra galaxia para descubrir algún planeta en otra que pueda garantizar el futuro de la raza humana.
+                        @Model.InfoPelicula.Sinopsis
                     </p>
                 </div>
 
@@ -51,29 +70,29 @@
                 <div class="credits-grid">
                     <div class="credit-item credit-director">
                         <span class="credit-role">DIRECCIÓN</span>
-                        <span class="credit-name">Christopher Nolan</span>
+                        <span class="credit-name">@Model.InfoPelicula.Director</span>
                     </div>
 
                     <div class="credit-item">
                         <span class="credit-role">ACTOR PRINCIPAL</span>
-                        <span class="credit-name">Matthew McConaughey</span>
+                        <span class="credit-name">@Model.InfoPelicula.ActorPrincipal</span>
                     </div>
 
                     <div class="credit-item">
                         <span class="credit-role">ACTRIZ PRINCIPAL</span>
-                        <span class="credit-name">Anne Hathaway</span>
+                        <span class="credit-name">@Model.InfoPelicula.ActrizPrincipal</span>
                     </div>
                 </div>
 
                 <!-- Botonera inferior -->
                 <div class="dossier-footer-actions">
-                    <a href="#" class="btn-ticket-create">
+                    <a asp-action="Editar" asp-route-id="@Model.Id" class="btn-ticket-create">
                         <span>Editar Precio de Alquiler</span>
                     </a>
-                    <a href="#" class="btn-editorial-secondary">
+                    <a asp-action="Index" class="btn-editorial-secondary">
                         <span>← Regresar al Catálogo</span>
                     </a>
-                    <a href="#" class="btn-dossier-delete">
+                    <a asp-action="Eliminar" asp-route-id="@Model.Id" class="btn-dossier-delete">
                         <span>Eliminar Película</span>
                     </a>
                 </div>
