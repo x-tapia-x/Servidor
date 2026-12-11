@@ -1,6 +1,6 @@
-using EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Servicios;
-using EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Interfaces;
-using EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Data;
+using EjemploWeb4_BBDD_Cifrado.Servicios;
+using EjemploWeb4_BBDD_Cifrado.Interfaces;
+using EjemploWeb4_BBDD_Cifrado.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

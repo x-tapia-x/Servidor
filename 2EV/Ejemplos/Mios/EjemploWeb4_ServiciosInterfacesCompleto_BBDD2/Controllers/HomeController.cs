@@ -1,11 +1,11 @@
-using EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Interfaces;
-using EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Models;
-using EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Servicios;
-using EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Models;
+using EjemploWeb4_BBDD_Cifrado.Interfaces;
+using EjemploWeb4_BBDD_Cifrado.Models;
+using EjemploWeb4_BBDD_Cifrado.Servicios;
+using EjemploWeb4_BBDD_Cifrado.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Controllers
+namespace EjemploWeb4_BBDD_Cifrado.Controllers
 {
     public class HomeController : Controller
     {

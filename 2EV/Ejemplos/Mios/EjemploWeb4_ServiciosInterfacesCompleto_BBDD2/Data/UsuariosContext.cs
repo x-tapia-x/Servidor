@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Models;
+using EjemploWeb4_BBDD_Cifrado.Models;
 
-namespace EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Data
+namespace EjemploWeb4_BBDD_Cifrado.Data
 {
     public class UsuariosContext:DbContext
     {

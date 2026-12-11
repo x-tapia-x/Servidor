@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Ejemplos/" />
   <Folder Name="/Ejemplos/Mios/">
+    <Project Path="../Ejemplos/Mios/EjemploWeb4_BBDD_Cifrado/EjemploWeb4_BBDD_Cifrado.csproj" />
     <Project Path="../Ejemplos/Mios/EjemploWeb4_ServiciosInterfacesCompleto_BBDD2/EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.csproj" />
   </Folder>
   <Folder Name="/Ejemplos/Profe/" />

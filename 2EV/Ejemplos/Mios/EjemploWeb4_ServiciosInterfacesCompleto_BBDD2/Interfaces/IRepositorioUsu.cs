@@ -1,6 +1,6 @@
-﻿using EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Models;
+﻿using EjemploWeb4_BBDD_Cifrado.Models;
 
-namespace EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Interfaces
+namespace EjemploWeb4_BBDD_Cifrado.Interfaces
 {
     public interface IRepositorioUsu
     {

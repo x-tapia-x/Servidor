@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Models
+namespace EjemploWeb4_BBDD_Cifrado.Models
 {
     [Table("Usuarios")]
     public class Usuario

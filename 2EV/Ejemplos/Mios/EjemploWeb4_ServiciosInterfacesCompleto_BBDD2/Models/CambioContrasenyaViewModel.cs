@@ -1,4 +1,4 @@
-﻿namespace EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.Models
+﻿namespace EjemploWeb4_BBDD_Cifrado.Models
 {
     public class CambioContrasenyaViewModel
     {
