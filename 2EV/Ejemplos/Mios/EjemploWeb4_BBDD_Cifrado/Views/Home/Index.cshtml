@@ -2,51 +2,151 @@
 
 @{
     ViewData["Title"] = "Listado de Usuarios";
+    int totalUsuarios = Model != null ? Model.Count : 0;
 }
 
-<div class="container my-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Listado de Usuarios</h2>
-        <a asp-controller="Home" asp-action="AddUsuario" class="btn btn-primary">
-            <i class="bi bi-person-plus-fill me-1"></i> REGÍSTRATE
-        </a>
+<div class="frost-directory-stage">
+    <div class="container py-5">
+
+        <!-- Cabecera del Directorio -->
+        <header class="directory-header">
+            <div>
+                <div class="directory-eyebrow">BASE DE DATOS · REGISTROS ACTIVOS</div>
+                <h1 class="directory-title">Directorio de <span>Usuarios</span></h1>
+                <p class="directory-subtitle">Administra credenciales, perfiles registrados y claves de acceso cifradas.</p>
+            </div>
+
+            <div class="directory-header-actions">
+                <div class="counter-chip">
+                    <span class="counter-label">TOTAL CUENTAS</span>
+                    <span class="counter-value">@totalUsuarios</span>
+                </div>
+
+                <a asp-controller="Home" asp-action="AddUsuario" class="btn-frost-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="8.5" cy="7" r="4"></circle>
+                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                    </svg>
+                    <span>Regístrate</span>
+                </a>
+            </div>
+        </header>
+        @if (TempData["mensajeExito"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <strong>Éxito:</strong> @TempData["mensajeExito"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        <!-- Contenedor Principal de la Tabla -->
+        <section class="ledger-card">
+            <div class="ledger-topbar">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="ledger-indicator"></span>
+                    <span class="ledger-topbar-title">CUENTAS REGISTRADAS EN EL SISTEMA</span>
+                </div>
+                <span class="ledger-topbar-meta">HASH PROTECTION ENABLED</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="ledger-table">
+                    <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th>USUARIO / NICKNAME</th>
+                            <th>NOMBRE COMPLETO</th>
+                            <th>CORREO ELECTRÓNICO</th>
+                            <th class="text-end">ACCIONES DE CUENTA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var usuario in Model)
+                            {
+                                string inicial = !string.IsNullOrEmpty(usuario.Name)
+                                    ? usuario.Name.Substring(0, 1).ToUpper()
+                                    : (!string.IsNullOrEmpty(usuario.Nickname) ? usuario.Nickname.Substring(0, 1).ToUpper() : "U");
+
+                                <tr>
+                                    <!-- ID -->
+                                    <td class="col-id">
+                                        <span class="id-badge">#@usuario.Id.ToString("D3")</span>
+                                    </td>
+
+                                    <!-- Nickname con Avatar -->
+                                    <td>
+                                        <div class="user-identity-cell">
+                                            <div class="user-avatar-circle">@inicial</div>
+                                            <span class="nickname-pill">@@@usuario.Nickname</span>
+                                        </div>
+                                    </td>
+
+                                    <!-- Nombre -->
+                                    <td>
+                                        <span class="user-fullname">@usuario.Name</span>
+                                    </td>
+
+                                    <!-- Email -->
+                                    <td>
+                                        <span class="user-email">@usuario.Email</span>
+                                    </td>
+
+                                    <!-- Acciones -->
+                                    <td>
+                                        <div class="ledger-actions">
+                                            <a asp-action="Editar" asp-route-id="@usuario.Id" class="btn-row-action btn-row-edit" title="Editar datos del usuario">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                                </svg>
+                                                <span>Editar</span>
+                                            </a>
+
+                                            <a asp-action="CambiarContrasenya" asp-route-id="@usuario.Id" class="btn-row-action btn-row-key" title="Actualizar contraseña cifrada">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                                    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                                                </svg>
+                                                <span>Contraseña</span>
+                                            </a>
+
+                                            <a asp-action="Eliminar" asp-route-id="@usuario.Id" class="btn-row-action btn-row-delete" title="Eliminar cuenta">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                                </svg>
+                                                <span>Eliminar</span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="ledger-empty-state">
+                                    <div class="empty-icon-box">
+                                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="9" cy="7" r="4"></circle>
+                                            <line x1="23" y1="11" x2="17" y2="11"></line>
+                                        </svg>
+                                    </div>
+                                    <h4>No hay usuarios registrados</h4>
+                                    <p>La base de datos está vacía. Crea el primer usuario para comenzar.</p>
+                                    <a asp-controller="Home" asp-action="AddUsuario" class="btn-frost-primary mt-2">
+                                        + Crear primer usuario
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
     </div>
-    <table class="table table-striped table-hover align-middle">
-        <thead class="table-dark">
-            <tr>
-                <th>Id</th>
-                <th>Nickname</th>
-                <th>Nombre</th>
-                <th>Email</th>
-                <th></th>
-                <th></th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @if (Model != null && Model.Any())
-            {
-                @foreach (var usuario in Model)
-                {
-                    <tr>
-                        <td>@usuario.Id</td>
-                        <td>@usuario.Nickname</td>
-                        <td>@usuario.Name</td>
-                        <td>@usuario.Email</td>
-                        <td><a asp-action="Editar" asp-route-id="@usuario.Id" class="btn btn-sm btn-outline-primary">Editar</a></td>
-                        <td><a asp-action="Eliminar" asp-route-id="@usuario.Id" class="btn btn-sm btn-outline-danger">Eliminar</a></td>
-                        <td>
-                            <a asp-action="CambiarContrasenya" asp-route-id="@usuario.Id" class="btn btn-sm btn-outline-warning">Cambiar contraseña</a>
-                        </td>
-                    </tr>
-                }
-            }
-            else
-            {
-                <tr>
-                    <td colspan="3" class="text-center text-muted py-3">No hay usuarios registrados.</td>
-                </tr>
-            }
-        </tbody>
-    </table>
 </div>

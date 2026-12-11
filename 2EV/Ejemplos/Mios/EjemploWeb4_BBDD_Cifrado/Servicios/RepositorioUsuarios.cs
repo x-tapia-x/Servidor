@@ -3,6 +3,7 @@ using EjemploWeb4_BBDD_Cifrado.Models;
 using EjemploWeb4_BBDD_Cifrado.Servicios;
 using EjemploWeb4_BBDD_Cifrado.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace EjemploWeb4_BBDD_Cifrado.Servicios
 {
@@ -10,12 +11,14 @@ namespace EjemploWeb4_BBDD_Cifrado.Servicios
     {
         private Tutor t;
 
-        private UsuariosContext _context;
+        private readonly UsuariosContext _context;
+        private readonly IPasswordHasher<Usuario> _passwordHasher;
 
         // Recibimos el contexto por inyección de dependencias en el constructor
-        public RepositorioUsuarios(UsuariosContext context)
+        public RepositorioUsuarios(UsuariosContext context, IPasswordHasher<Usuario> passwordHasher)
         {
             _context = context;
+            _passwordHasher = passwordHasher;
             t = new Tutor()
             {
                 Name = "Rosa",
@@ -37,10 +40,11 @@ namespace EjemploWeb4_BBDD_Cifrado.Servicios
 
  
 
-        public void Anyadir(Usuario usuario)
+        public async Task Anyadir(Usuario usuario)
         {
+            usuario.PasswordHash = _passwordHasher.HashPassword(usuario, usuario.PasswordHash);
             _context.Usuarios.Add(usuario);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
         }
 
         public Usuario GetUsuario(int id)
@@ -54,6 +58,16 @@ namespace EjemploWeb4_BBDD_Cifrado.Servicios
             // return _context.Usuarios.Find(email); // buscar por el campo clave (primary key) de la tabla, que en este caso es el email
         }
 
+        public async Task<bool> LogInUser(LogInViewModel logIn)
+        {
+            Usuario u = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == logIn.Email);
+            if (u == null)
+            {
+                return false;
+            }
+            var result = _passwordHasher.VerifyHashedPassword(u, u.PasswordHash, logIn.Password);
+            return result == PasswordVerificationResult.Success;
+        }
 
         public bool EditarUsuario()
         {

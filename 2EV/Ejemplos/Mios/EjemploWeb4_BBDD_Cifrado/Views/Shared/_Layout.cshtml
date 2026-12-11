@@ -1,9 +1,9 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - EjemploWeb4_Servicios</title>
+    <title>@ViewData["Title"] - VaultID Directory</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -11,32 +11,56 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">EjemploWeb4_Servicios</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+        <nav class="navbar navbar-expand-sm frost-navbar">
+            <div class="container">
+                <a class="navbar-brand frost-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-shield">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </span>
+                    <span>Vault<span class="brand-thin">ID</span></span>
+                </a>
+
+                <button class="navbar-toggler frost-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-end">
+                    <ul class="navbar-nav align-items-sm-center gap-2">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link frost-nav-link" asp-area="" asp-controller="Home" asp-action="Index">Directorio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link frost-nav-link" asp-area="" asp-controller="Home" asp-action="AddUsuario">Registro</a>
+                        </li>
+                        <li class="nav-item ms-sm-2">
+                            <a class="frost-login-pill" asp-area="" asp-controller="Home" asp-action="LogIn">
+                                <span class="login-dot"></span>
+                                <span>Iniciar Sesión</span>
+                            </a>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-      
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="frost-footer">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <span class="footer-status-dot"></span>
+                <span>VAULTID · GESTIÓN DE IDENTIDADES CIFRADAS</span>
+            </div>
+            <span>&copy; 2026 — EjemploWeb4_BBDD_Cifrado</span>
+        </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

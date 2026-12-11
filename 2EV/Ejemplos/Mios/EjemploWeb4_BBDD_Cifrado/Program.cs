@@ -1,7 +1,9 @@
 using EjemploWeb4_BBDD_Cifrado.Servicios;
+using EjemploWeb4_BBDD_Cifrado.Models;
 using EjemploWeb4_BBDD_Cifrado.Interfaces;
 using EjemploWeb4_BBDD_Cifrado.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<UsuariosContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("sqlUsuarios")));
 
+builder.Services.AddTransient<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 builder.Services.AddTransient<IRepositorioUsu,RepositorioUsuarios>();
 
 // ****** FIN AÑADIDO POR MI

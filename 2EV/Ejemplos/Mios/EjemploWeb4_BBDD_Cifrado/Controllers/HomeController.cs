@@ -38,10 +38,40 @@ namespace EjemploWeb4_BBDD_Cifrado.Controllers
         }
 
         [HttpPost]
-        public IActionResult AddUsuario(Usuario usuario)
+        public async Task<IActionResult> AddUsuario(Usuario usuario)
         {
-            miRepo.Anyadir(usuario);
+            if(ModelState.IsValid == false)
+            {
+                return View(usuario);
+            }
+            await miRepo.Anyadir(usuario);
             return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public IActionResult LogIn()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> LogIn(LogInViewModel logIn)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(logIn);
+            }
+            bool isUser= await miRepo.LogInUser(logIn);
+            if(isUser)
+            {
+                TempData["mensajeExito"] = "Usuario logeado correctamente";
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                ViewData["mensajeError"] = "Usuario o contraseña incorrectos";
+                return View(logIn);
+            }
         }
 
         [HttpGet]
@@ -97,7 +127,7 @@ namespace EjemploWeb4_BBDD_Cifrado.Controllers
                 return NotFound();
                 // no va pasar porque está basandose en el email que ya existe, pero por si acaso
             }
-            if (modelPassword.OldPassword != u.Password)
+            if (modelPassword.OldPassword != u.PasswordHash)
             {
                 ModelState.AddModelError("OldPassword", "La contraseña actual no es correcta.");
                 return View(modelPassword);
@@ -107,14 +137,10 @@ namespace EjemploWeb4_BBDD_Cifrado.Controllers
                 ModelState.AddModelError("ConfirmPassword", "Las nuevas contraseñas no coinciden");
                 return View(modelPassword);
             }
-            u.Password = modelPassword.NewPassword;
+            u.PasswordHash = modelPassword.NewPassword;
             return RedirectToAction("Index");
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+       
     }
 }

@@ -55,14 +55,14 @@
 
                         <!-- Password -->
                         <div class="mb-4">
-                            <label asp-for="Password" class="form-label font-weight-medium">Contraseña</label>
+                            <label asp-for="PasswordHash" class="form-label font-weight-medium">Contraseña</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-light text-secondary">
                                     <i class="bi bi-lock"></i>
                                 </span>
-                                <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" required />
+                                <input asp-for="PasswordHash" type="password" class="form-control" placeholder="••••••••" required />
                             </div>
-                            <span asp-validation-for="Password" class="text-danger small"></span>
+                            <span asp-validation-for="PasswordHash" class="text-danger small"></span>
                         </div>
 
                         <!-- Botones -->
