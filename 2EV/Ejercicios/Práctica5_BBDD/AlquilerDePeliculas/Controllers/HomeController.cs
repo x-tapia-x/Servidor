@@ -1,3 +1,4 @@
+using AlquilerDePeliculas.Exceptions;
 using AlquilerDePeliculas.Models;
 using AlquilerDePeliculas.Servicios;
 using Microsoft.AspNetCore.Mvc;
@@ -27,19 +28,38 @@ namespace AlquilerDePeliculas.Controllers
         public IActionResult Editar(int Id)
         {
             var pelicula = miRepo.buscarPelicula(Id);
-            return View(pelicula);
+            ActualizarPrecioPeliculaViewModel modeloViewModel = new ActualizarPrecioPeliculaViewModel
+            {
+                Id = pelicula.Id,
+                Titulo = pelicula.Titulo,
+                FechaEstreno = pelicula.FechaEstreno,
+                Precio = pelicula.Precio,
+                Genero= pelicula.Genero,
+            };
+            return View(modeloViewModel);
         }
 
         [HttpPost]
-        public IActionResult Editar(Pelicula pelicula)
+        public IActionResult Editar(ActualizarPrecioPeliculaViewModel modeloViewModel)
         {
-            if (ModelState.IsValid)
+            try
             {
-                // Guardar cambios en la base de datos
-                // miRepo.ActualizarPelicula(pelicula);
-                return RedirectToAction("Index");
+                if(miRepo.ActualizarPrecioPelicula(modeloViewModel))
+                {
+                    TempData["Mensaje"] = "Precio actualizado correctamente.";
+                    return RedirectToAction("Index");
+                }
+                else
+                {
+                    ViewData["Error"] = "No se pudo actualizar el precio.";
+                }
             }
-            return View(pelicula);
+            catch (ErrorPrecioExcepcion ex)
+            {
+                ModelState.AddModelError("", ex.Message);
+            }
+
+            return View(modeloViewModel);
         }
 
         [HttpGet]

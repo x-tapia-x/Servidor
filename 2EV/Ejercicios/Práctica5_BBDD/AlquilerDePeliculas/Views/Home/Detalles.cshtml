@@ -1,4 +1,4 @@
-﻿@model AlquilerDePeliculas.Models.Pelicula
+﻿@model AlquilerDePeliculas.Models.InfoPelicula
 
 <div class="editorial-cinema-page">
     <div class="container py-5">
@@ -32,7 +32,7 @@
             <!-- Columna Izquierda: Carátula + Tarifa destacada -->
             <aside class="dossier-poster-col">
                 <div class="poster-frame">
-                    <img src="@Model.InfoPelicula.Caratula"
+                    <img src="@Model.Caratula"
                          alt="Carátula de @Model.Titulo"
                          class="dossier-poster-img" />
                     <span class="poster-corner-tag">CARÁTULA OFICIAL</span>
@@ -62,7 +62,7 @@
                 <div class="dossier-synopsis-block">
                     <span class="dossier-kicker">SINOPSIS ARGUMENTAL</span>
                     <p class="dossier-synopsis-text">
-                        @Model.InfoPelicula.Sinopsis
+                        @Model.Sinopsis
                     </p>
                 </div>
 
@@ -70,17 +70,17 @@
                 <div class="credits-grid">
                     <div class="credit-item credit-director">
                         <span class="credit-role">DIRECCIÓN</span>
-                        <span class="credit-name">@Model.InfoPelicula.Director</span>
+                        <span class="credit-name">@Model.Director</span>
                     </div>
 
                     <div class="credit-item">
                         <span class="credit-role">ACTOR PRINCIPAL</span>
-                        <span class="credit-name">@Model.InfoPelicula.ActorPrincipal</span>
+                        <span class="credit-name">@Model.ActorPrincipal</span>
                     </div>
 
                     <div class="credit-item">
                         <span class="credit-role">ACTRIZ PRINCIPAL</span>
-                        <span class="credit-name">@Model.InfoPelicula.ActrizPrincipal</span>
+                        <span class="credit-name">@Model.ActrizPrincipal</span>
                     </div>
                 </div>
 

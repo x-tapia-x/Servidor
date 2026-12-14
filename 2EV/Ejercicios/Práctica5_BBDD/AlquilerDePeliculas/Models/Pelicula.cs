@@ -12,7 +12,7 @@ namespace AlquilerDePeliculas.Models
         public int Id { get; set; }
 
         [Required(ErrorMessage = "El título es obligatorio")]
-        [StringLength(100)]
+        [StringLength(200)]
         [Column("Titulo")]
         public string Titulo { get; set; } = string.Empty;
 
@@ -21,17 +21,13 @@ namespace AlquilerDePeliculas.Models
         [Column("FechaEstreno")]
         public DateTime FechaEstreno { get; set; }
 
+        [Required(ErrorMessage = "Debe seleccionar un género")]
+        [StringLength(100)]
+        [Column("Genero")]
+        public string Genero { get; set; } = string.Empty;
+
         [Required(ErrorMessage = "El precio es obligatorio")]
         [Column("Precio", TypeName = "decimal(10, 2)")]
         public decimal Precio { get; set; }
-
-        [Required(ErrorMessage = "Debe seleccionar un género")]
-        [Column("GeneroId")]
-        public int GeneroId { get; set; }
-
-        [ForeignKey("GeneroId")]
-        public Genero? Genero { get; set; }
-
-        public InfoPelicula? InfoPelicula { get; set; }
     }
 }

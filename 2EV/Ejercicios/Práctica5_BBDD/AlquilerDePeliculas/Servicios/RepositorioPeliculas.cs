@@ -1,4 +1,5 @@
 ﻿using AlquilerDePeliculas.Data;
+using AlquilerDePeliculas.Exceptions;
 using AlquilerDePeliculas.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,17 +15,17 @@ namespace AlquilerDePeliculas.Servicios
 
         public List<Pelicula> GetPeliculas()
         {
-            return _context.Peliculas
-            .Include(p => p.Genero) // Hace el JOIN con la tabla Generos
-            .ToList();
+            return _context.Peliculas.ToList();
+        }
+
+        public List<InfoPelicula> GetInfoPeliculas()
+        {
+            return _context.InfoPeliculas.ToList();
         }
 
         public Pelicula buscarPelicula(int id)
         {
-            var pelicula = _context.Peliculas
-            .Include(p => p.Genero)        // Rellena pelicula.Genero
-            .Include(p => p.InfoPelicula)  // Rellena pelicula.InfoPelicula
-            .FirstOrDefault(p => p.Id == id);
+            var pelicula = _context.Peliculas.FirstOrDefault(p => p.Id == id);
             return pelicula;
         }
 
@@ -34,6 +35,27 @@ namespace AlquilerDePeliculas.Servicios
             if (pelicula != null)
             {
                 _context.Peliculas.Remove(pelicula);
+                _context.SaveChanges();
+                return true;
+            }
+            return false;
+        }
+
+        public bool ActualizarPrecioPelicula(ActualizarPrecioPeliculaViewModel modeloViewModel)
+        {
+            var pelicula = _context.Peliculas.Find(modeloViewModel.Id);
+            if (pelicula != null)
+            {
+                if(modeloViewModel.Precio < 0)
+                {
+                    throw new ErrorPrecioExcepcion("El precio no puede ser negativo");
+                }
+
+                if (modeloViewModel.Precio == pelicula.Precio)
+                {
+                    throw new ErrorPrecioExcepcion("El precio no puede ser el mismo");
+                }
+                pelicula.Precio = modeloViewModel.Precio;
                 _context.SaveChanges();
                 return true;
             }

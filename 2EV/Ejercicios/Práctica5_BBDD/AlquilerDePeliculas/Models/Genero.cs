@@ -12,10 +12,8 @@ namespace AlquilerDePeliculas.Models
         public int Id { get; set; }
 
         [Required(ErrorMessage = "El género es obligatorio")]
-        [StringLength(50)]
-        [Column("Genero")] // Mapea la propiedad 'Nombre' a la columna 'Genero' de la BD
+        [StringLength(100)]
+        [Column("Genero")]
         public string Nombre { get; set; } = string.Empty;
-
-        public ICollection<Pelicula> Peliculas { get; set; } = new List<Pelicula>();
     }
 }
