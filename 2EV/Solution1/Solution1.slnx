@@ -4,7 +4,10 @@
     <Project Path="../Ejemplos/Mios/EjemploWeb4_BBDD_Cifrado/EjemploWeb4_BBDD_Cifrado.csproj" />
     <Project Path="../Ejemplos/Mios/EjemploWeb4_ServiciosInterfacesCompleto_BBDD2/EjemploWeb4_ServiciosInterfacesCompleto_BBDD2.csproj" />
   </Folder>
-  <Folder Name="/Ejemplos/Profe/" />
+  <Folder Name="/Ejemplos/Profe/">
+    <Project Path="../Ejemplos/Profe/EjemploSesion_2/EjemploSesion_2.csproj" />
+    <Project Path="../Ejemplos/Profe/EjemploSesión_1/EjemploSesión_1.csproj" />
+  </Folder>
   <Folder Name="/Ejercicios/" />
   <Folder Name="/Ejercicios/Práctica5_BBDD/">
     <Project Path="../Ejercicios/Práctica5_BBDD/AlquilerDePeliculas/AlquilerDePeliculas.csproj" Id="b544bd97-32bb-4560-a01c-7ae7773fe814" />
